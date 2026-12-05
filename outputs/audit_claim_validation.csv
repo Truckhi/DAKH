@@ -1,0 +1,8 @@
+﻿claim,status,evidence,suggested_wording
+E5 lowest MAE among E0-E7,SUPPORTED,outputs/phase7_ablation_results.csv,E5 had the lowest mean fold MAE among the tested configurations.
+Sequence has stable incremental value,UNSUPPORTED,outputs/phase7_ablation_results.csv,No stable incremental gain from Sequence was demonstrated.
+E5 improvement over Dummy is small,SUPPORTED,outputs/phase8_bootstrap_uncertainty.csv,The observed E5-Dummy MAE difference is small and uncertain.
+Negative mean fold R2,SUPPORTED,outputs/phase7_ablation_results.csv,"Mean fold R² is negative for the compared models, where recorded."
+Causal effect of Process on scores,UNSUPPORTED,Observational regression and permutation analyses,Process importance is associational and model specific.
+Early prediction,UNSUPPORTED,notebooks/04_feature_engineering.ipynb,Describe the task as full-task retrospective prediction.
+External validation,NOT VERIFIED,No external cohort files in repository,State that external validation is absent from this repository.

@@ -1,0 +1,17 @@
+finding,comparison,value,detail,status
+fold_delta,E5 vs Dummy,-0.0065061869269508145,wins=13; losses=12; ties=0,DESCRIPTIVE
+fold_delta,E5 vs E0,-0.010359184900911797,wins=18; losses=7; ties=0,DESCRIPTIVE
+fold_delta,E5 vs E7,-0.002675643120793074,wins=13; losses=12; ties=0,DESCRIPTIVE
+fold_delta,E7 vs E0,-0.007683541780118723,wins=14; losses=11; ties=0,DESCRIPTIVE
+student_bootstrap,E5 vs E0,-0.010359184900911783,"95% percentile [-0.031230, 0.010998]; P(delta<0)=0.829",CONDITIONAL
+student_bootstrap,E5 vs Dummy,-0.006506186926950815,"95% percentile [-0.039486, 0.026499]; P(delta<0)=0.666",CONDITIONAL
+student_bootstrap,E5 vs E7,-0.0026756431207930783,"95% percentile [-0.016148, 0.010305]; P(delta<0)=0.669",CONDITIONAL
+group_importance,E0 / B,0.007484068909464585,positive folds=17/25,DESCRIPTIVE
+group_importance,E5 / A,0.0034411198158650915,positive folds=15/25,DESCRIPTIVE
+group_importance,E5 / B,0.008256819292158964,positive folds=17/25,DESCRIPTIVE
+group_importance,E5 / P,0.014642274000844026,positive folds=21/25,DESCRIPTIVE
+group_importance,E7 / A,0.003264488541918093,positive folds=17/25,DESCRIPTIVE
+group_importance,E7 / B,-0.004036893486888851,positive folds=11/25,DESCRIPTIVE
+group_importance,E7 / P,0.013243315303304772,positive folds=20/25,DESCRIPTIVE
+group_importance,E7 / S,0.008647747286709166,positive folds=19/25,DESCRIPTIVE
+SHAP,optional,0.0,SKIPPED: permutation and coefficients provide the planned Ridge interpretation; no extra dependency installed,SKIPPED

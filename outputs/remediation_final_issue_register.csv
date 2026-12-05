@@ -1,0 +1,7 @@
+issue_id,type,status,evidence,action
+RF-01,technical verification,RESOLVED FOR PHASE 7,"E0-E7: 11,000 matched OOF predictions; zero changes >1e-10; 200 best-parameter comparisons and retained counts match",Use locked Phase 7 numerical tables with the fold-safe validation attached
+RF-02,reproducibility,NOT VERIFIED,Clean workspace reproduction from feature CSVs PASS; full raw-to-Phase8 Run All not executed,"For end-to-end reproducibility claim, run copied Phase 2-8 notebooks in an isolated workspace with a pinned environment"
+RF-03,documentation,WARNING,"Current improved data: 128 raw predictors, 125 after constant/duplicate filtering; no 118-column artifact verified",Correct or source the historical 118 claim before manuscript submission
+RF-04,data limitation,NOT VERIFIED,No independent identity key beyond user_id in raw logs,Do not claim semantic identity validation beyond recorded user_id
+RF-05,data limitation,NOT VERIFIED,Proposal workbook has no documented completion timestamp,Describe full-task retrospective prediction; avoid early prediction or post-submission exclusion claims
+RF-06,study limitation,NOT APPLICABLE,No external cohort was tested,State absence of external validation

@@ -1,0 +1,14 @@
+check,status,observed,evidence
+trace complete scan,VERIFIED,7542124 rows across 8 sheets,openpyxl read_only iteration of both raw trace workbooks
+trace IDs outside 275 roster,PASS,{},all trace rows scanned
+exact full-row duplicate across trace workbooks,PASS,0,[]
+"trace process counts, ratios, valid-event counts",PASS,0 mismatches across 275 students,outputs/remediation_raw_feature_mismatches.csv
+dialogue user counts,PASS,3542 rows; 0 student mismatches,raw dialogue versus features_baseline.total_prompts
+annotation user counts,PASS,2124 rows; 0 student mismatches,raw annotation versus features_improved.annotation_count
+proposal target join,PASS,275 rows; 0 mismatches,raw proposal versus features_improved.proposal_score
+writing log ID and timestamp scan,PASS,"{""rows"": 496733, ""outside_ids"": {}, ""invalid_timestamps"": 0}",full streaming scan of raw writing workbook; writing content is not a predictor
+saved sequence ratio denominators,PASS,[],arithmetic check against saved collapsed-state counts; raw event order not replayed
+sequence ordering and equal-timestamp tie break,PASS,11275 sequence feature cells replayed; 0 mismatches,outputs/remediation_sequence_summary.json; outputs/remediation_sequence_mismatches.csv
+cross-student semantic ownership,NOT VERIFIED,Raw records carry user_id only; no independent identity key to detect mislabeled source records,raw workbook schemas
+events after task completion,NOT VERIFIED,proposal workbook has no submission/completion timestamp; full-task retrospective context only,raw proposal schema and Phase 4 feature definitions
+join cardinality,PASS,"unique roster, unique target, unique output IDs; explicit one-to-one validation in Phase 4",raw roster/target; notebooks/04_feature_engineering.ipynb cell 18; saved feature tables

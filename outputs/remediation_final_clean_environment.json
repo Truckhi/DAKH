@@ -1,0 +1,17 @@
+{
+  "workspace": "isolated temporary directory containing only listed feature-level inputs and two code files",
+  "python_executable": "C:\\Users\\Os\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "python_prefix": "C:\\Users\\Os\\AppData\\Local\\Programs\\Python\\Python313",
+  "packages": {
+    "numpy": "2.4.3",
+    "pandas": "3.0.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  },
+  "separately_installed_packages": false,
+  "raw_workbooks_in_clean_workspace": false,
+  "n_inputs": 8,
+  "n_oof_compared": 11000,
+  "max_abs_prediction_difference": 0.0,
+  "status": "PASS"
+}

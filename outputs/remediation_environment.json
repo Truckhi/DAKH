@@ -1,0 +1,77 @@
+{
+  "current_environment": {
+    "python": "3.13.12",
+    "pandas": "3.0.1",
+    "numpy": "2.4.3",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.8",
+    "jupyter": "1.1.1",
+    "nbformat": "5.10.4",
+    "nbclient": "0.10.4",
+    "openpyxl": "3.1.5",
+    "seaborn": "0.13.2"
+  },
+  "historical_notebooks": {
+    "02_data_preparation.ipynb": {
+      "sha256": "de48fd6a3f128d9809bfbd99031ca6209f4e1e1878e1e9624e23c616d5563740",
+      "absolute_user_path": false,
+      "random_state_42": false,
+      "saved_code_cells": 7,
+      "saved_error_outputs": 0
+    },
+    "03_eda_FIXED.ipynb": {
+      "sha256": "7951b57b062526c77fa1eac5b1874535a9835f2087a72e53d41cbbe13c4c3d8d",
+      "absolute_user_path": false,
+      "random_state_42": false,
+      "saved_code_cells": 9,
+      "saved_error_outputs": 0
+    },
+    "04_feature_engineering.ipynb": {
+      "sha256": "7162aa6096e0dc6be34d9ee638390b3ec60270655d4365f829afbe9a506f9749",
+      "absolute_user_path": false,
+      "random_state_42": false,
+      "saved_code_cells": 16,
+      "saved_error_outputs": 0
+    },
+    "05_baseline_ml.ipynb": {
+      "sha256": "0c74be8cf3f27ce7af1b5e909762d6c49c27a39592b5a3fd29f57d76f6cc8295",
+      "absolute_user_path": false,
+      "random_state_42": true,
+      "saved_code_cells": 10,
+      "saved_error_outputs": 0
+    },
+    "06_improved_ml_comparison.ipynb": {
+      "sha256": "c7a2c4860d8c11aff628f4cff51f881e9ee66368adc083ec640982679ce3d1a3",
+      "absolute_user_path": false,
+      "random_state_42": true,
+      "saved_code_cells": 9,
+      "saved_error_outputs": 0
+    },
+    "07_ablation_study.ipynb": {
+      "sha256": "87829025b5c188370b407a1d03ba51e2365e26f02706cb827b0d0bb757dac014",
+      "absolute_user_path": false,
+      "random_state_42": true,
+      "saved_code_cells": 16,
+      "saved_error_outputs": 0
+    },
+    "08_interpretation_robustness.ipynb": {
+      "sha256": "7aff607f10288af3b7c8f36d61dc3b41b5d386178ad664180d31aed03fc27a2d",
+      "absolute_user_path": false,
+      "random_state_42": true,
+      "saved_code_cells": 18,
+      "saved_error_outputs": 0
+    },
+    "09_project_audit.ipynb": {
+      "sha256": "9e0e2ce2908db77509dc04c70506bb8b99f051181ac7612a2823bba6ffca806e",
+      "absolute_user_path": false,
+      "random_state_42": false,
+      "saved_code_cells": 6,
+      "saved_error_outputs": 0
+    }
+  },
+  "audit_manifest_files_checked": 69,
+  "audit_manifest_all_preserved": true,
+  "full_clean_phase_2_to_8_run_all": "NOT VERIFIED",
+  "reason": "No isolated full Phase 2-8 Run All was executed; existing notebook outputs and successful remediation runs do not establish clean historical reproducibility."
+}

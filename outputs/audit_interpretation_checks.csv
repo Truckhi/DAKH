@@ -1,0 +1,5 @@
+﻿check,status,evidence
+outer-test permutation,VERIFIED,08 cell 13
+ridge coefficient alignment,VERIFIED,08 cell 15
+grouped same-row permutation,VERIFIED,08 cell 17
+student bootstrap,VERIFIED,"08 cells 21,27"

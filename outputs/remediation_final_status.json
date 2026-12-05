@@ -1,0 +1,10 @@
+{
+  "phase7_E0_E7": "PASS",
+  "reproduction_from_verified_features": "PASS",
+  "clean_workspace_current_python": "PASS",
+  "independent_python_package_environment": "NOT VERIFIED",
+  "full_reproduction_from_raw_data": "NOT VERIFIED",
+  "phase7_numeric_results_lockable": "YES WITH LIMITATIONS",
+  "historical_files_preserved": "PASS",
+  "external_validation": "NOT APPLICABLE: not attempted"
+}

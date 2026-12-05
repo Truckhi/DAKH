@@ -1,0 +1,4 @@
+experiment_id,n_oof,membership_pass,target_pass,best_params_pass,max_abs_prediction_difference,delta_MAE,status
+E0,1375,True,True,True,1.7763568394002505e-15,2.220446049250313e-16,PASS
+E5,1375,True,True,True,1.7763568394002505e-15,-2.220446049250313e-16,PASS
+E7,1375,True,True,True,1.7763568394002505e-15,2.220446049250313e-16,PASS

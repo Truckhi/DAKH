@@ -1,0 +1,6 @@
+﻿check,observed,status,evidence
+assignment structure,"1375 rows, 275 users, 5 repeats, {1: 5, 2: 5, 3: 5, 4: 5, 5: 5}",PASS,outputs/cv_fold_assignments.csv
+baseline_oof_predictions keys,5500 predictions; duplicate keys 0; unmatched 0,PASS,outputs/baseline_oof_predictions.csv
+phase6_oof_predictions keys,22000 predictions; duplicate keys 0; unmatched 0,PASS,outputs/phase6_oof_predictions.csv
+phase7_oof_predictions keys,11000 predictions; duplicate keys 0; unmatched 0,PASS,outputs/phase7_oof_predictions.csv
+inner CV isolation,GridSearchCV fit on X.iloc[train_idx] in Phase 7/8; inner KFold defined separately,VERIFIED,notebooks/07 cell 13; notebooks/08 cell 9

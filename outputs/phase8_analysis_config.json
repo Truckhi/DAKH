@@ -1,0 +1,21 @@
+{
+  "outer_source": "outputs/cv_fold_assignments.csv",
+  "outer_folds": 25,
+  "inner_cv": "KFold(5, shuffle=True, random_state=42)",
+  "alpha_grid": {
+    "model__alpha": [
+      0.01,
+      0.1,
+      1,
+      10,
+      100,
+      1000
+    ]
+  },
+  "permutation_repeats": 10,
+  "bootstrap_iterations": 2000,
+  "bootstrap_seed": 202608,
+  "group_permutation_seed_formula": "9000 + 1000*experiment_number + 10*repeat + fold",
+  "phase7_dependency": "PASS",
+  "shap": "SKIPPED: permutation and coefficients provide the planned Ridge interpretation; no extra dependency installed"
+}

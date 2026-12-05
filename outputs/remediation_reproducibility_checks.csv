@@ -1,0 +1,6 @@
+check,status,evidence
+current required packages import,PASS,"{""python"": ""3.13.12"", ""pandas"": ""3.0.1"", ""numpy"": ""2.4.3"", ""scikit-learn"": ""1.9.1"", ""scipy"": ""1.17.1"", ""matplotlib"": ""3.10.8"", ""jupyter"": ""1.1.1"", ""nbformat"": ""5.10.4"", ""nbclient"": ""0.10.4"", ""openpyxl"": ""3.1.5"", ""seaborn"": ""0.13.2""}"
+historical input/output preservation,PASS,69/69 SHA-256 matches audit manifest
+historical hardcoded user paths,PASS,"{""02_data_preparation.ipynb"": false, ""03_eda_FIXED.ipynb"": false, ""04_feature_engineering.ipynb"": false, ""05_baseline_ml.ipynb"": false, ""06_improved_ml_comparison.ipynb"": false, ""07_ablation_study.ipynb"": false, ""08_interpretation_robustness.ipynb"": false, ""09_project_audit.ipynb"": false}"
+full clean Phase 2-8 Run All,NOT VERIFIED,No isolated full Phase 2-8 Run All was executed; existing notebook outputs and successful remediation runs do not establish clean historical reproducibility.
+fold-safe validation in current environment,PASS,75 Ridge outer fits and 25 Dummy fits; saved OOF compared to historical

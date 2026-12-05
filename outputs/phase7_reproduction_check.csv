@@ -1,0 +1,3 @@
+experiment_id,phase6_experiment,raw_feature_order_pass,retained_feature_order_pass,fold_membership_pass,target_pass,best_params_pass,max_abs_prediction_difference,delta_mean_MAE,delta_mean_RMSE,delta_mean_R2,metric_pass,status
+E0,Baseline,True,True,True,True,True,1.7763568394002505e-15,0.0,0.0,-1.3877787807814457e-17,True,PASS
+E7,Improved,True,True,True,True,True,1.7763568394002505e-15,-2.220446049250313e-16,0.0,-2.0816681711721685e-17,True,PASS

@@ -1,0 +1,4 @@
+﻿file_path,sha256,n_rows,n_columns,n_predictors_raw,n_constant,constant_names,n_exact_duplicate,duplicate_mapping,n_predictors_final,missing_features,extra_features,used_by_phase,status
+outputs/features_baseline.csv,ca22606f4872678638132d0d876f78e05ad39981b9c9db48868688424de20e79,275,50,48,0,[],1,"{""total_chatbot_responses"": ""total_prompts""}",47,,,"5,6,7,8",VERIFIED
+outputs/features_improved.csv,edeaec4d81724767cf3185cc5e262027cb7c04f168d3792e48268bf1e5288f7a,275,130,128,2,"[""ask_feedback_paste_count"", ""ask_feedback_paste_ratio""]",1,"{""total_chatbot_responses"": ""total_prompts""}",125,,,"6,7,8",VERIFIED
+outputs/features_controls.csv,4ef635c8fed78a4e3dd4dc39fb5ef6449ad3ec54a0db674cb13d1078f1bcbe72,275,7,6,0,[],0,{},6,,,6,VERIFIED

@@ -1,0 +1,20 @@
+{
+  "trace_rows": 7542124,
+  "trace_ids_outside_roster": {},
+  "cross_file_exact_row_duplicates": 0,
+  "cross_file_duplicate_examples": [],
+  "process_feature_mismatches": 0,
+  "dialogue_count_mismatches": 0,
+  "annotation_count_mismatches": 0,
+  "target_mismatches": 0,
+  "writing_rows": 496733,
+  "writing_ids_outside_roster": {},
+  "invalid_trace_timestamps": 0,
+  "invalid_writing_timestamps": 0,
+  "sequence_ratio_mismatches": [],
+  "limitations": [
+    "sequence counts not independently replayed",
+    "no independent source identity key",
+    "no task completion timestamp"
+  ]
+}

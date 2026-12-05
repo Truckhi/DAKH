@@ -1,0 +1,9 @@
+experiment_id,n_oof,max_abs_prediction_difference,n_changed_predictions,status
+E0,1375,0.0,0,PASS
+E1,1375,0.0,0,PASS
+E2,1375,0.0,0,PASS
+E3,1375,0.0,0,PASS
+E4,1375,0.0,0,PASS
+E5,1375,0.0,0,PASS
+E6,1375,0.0,0,PASS
+E7,1375,0.0,0,PASS

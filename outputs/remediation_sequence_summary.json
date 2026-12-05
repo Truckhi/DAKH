@@ -1,0 +1,12 @@
+{
+  "total_trace_rows": 7542124,
+  "valid_sequence_events": 7542124,
+  "invalid_timestamps": 0,
+  "missing_action_labels": 0,
+  "equal_timestamp_adjacent_pairs": 339231,
+  "students_with_ties": 275,
+  "n_feature_cells_checked": 11275,
+  "n_mismatches": 0,
+  "status": "PASS",
+  "order": "user_id, parsed timestamp milliseconds, global source row ordinal across both workbooks"
+}

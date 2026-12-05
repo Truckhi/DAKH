@@ -1,9 +1,4 @@
-# Research source data and participant-level generated data stay local.
-/data/raw/
-/outputs/
-
-# Generated layout inspection images and Python caches.
-/reports/_layout_inspect/
+# Generated Python caches.
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/

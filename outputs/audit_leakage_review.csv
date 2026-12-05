@@ -1,0 +1,5 @@
+﻿area,source,mechanism,status,evidence,affected_phase
+target,Phase 4 excluded list; feature CSV names,Outcome and post-task fields excluded by code and observed column names,PASS,proposal_score absent from predictor matrices; final_proposal/rubric/post_task absent from feature names,4-8
+CV preprocessing,06 cell 4; 07 cell 9; 08 cell 9,Constant and exact-duplicate columns selected on all 275 students before outer split,WARNING,"audit_behavioral(full frame) runs before outer_splits; values only, no target",6-8
+temporal,Phase 4 full-task logs,Full-task features valid only for retrospective prediction,WARNING,Activity and sequence features aggregate full logs; prediction cutoff not encoded,4-8
+source provenance,raw Excel event logs,Event-to-student and post-completion timing require row-level provenance check,NOT VERIFIED,Raw event logs not replayed in this audit,2-4

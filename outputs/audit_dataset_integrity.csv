@@ -1,0 +1,4 @@
+﻿dataset,n_rows,unique_user_id,duplicate_user_rows,missing_user_id,missing_target,target_min,target_max,missing_predictor_cells,infinite_numeric_cells,ids_match_roster,status
+Baseline,275,275,0,0,0.0,0.0,15.0,0,0,True,PASS
+Improved,275,275,0,0,0.0,0.0,15.0,0,0,True,PASS
+Controls,275,275,0,0,,,,270,0,True,PASS

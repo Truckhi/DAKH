@@ -1,0 +1,29 @@
+{
+  "outer_assignments": "outputs/cv_fold_assignments.csv",
+  "inner_cv": "KFold(5, shuffle=True, random_state=42)",
+  "alpha_grid": [
+    0.01,
+    0.1,
+    1,
+    10,
+    100,
+    1000
+  ],
+  "numeric_tolerance": 1e-10,
+  "practical_MAE_tolerance": 0.01,
+  "historical_ranking": [
+    "E5",
+    "E7",
+    "Dummy",
+    "E0"
+  ],
+  "fold_safe_ranking": [
+    "E5",
+    "E7",
+    "Dummy",
+    "E0"
+  ],
+  "needs_full_rerun": false,
+  "max_absolute_MAE_difference": 2.220446049250313e-16,
+  "max_absolute_prediction_difference": 1.7763568394002505e-15
+}

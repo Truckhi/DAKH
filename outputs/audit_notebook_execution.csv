@@ -1,0 +1,8 @@
+﻿phase,file_path,status,code_cells,executed_cells,cells_with_outputs,error_outputs,kernel,python_version,absolute_user_path,cwd_fallback,reason
+2,notebooks\02_data_preparation.ipynb,VERIFIED,7,7,7,0,python3,3.13.12,False,True,Parsed and inspected; saved outputs are present
+3,notebooks\03_eda_FIXED.ipynb,VERIFIED,9,9,8,0,python3,3.13.12,False,False,Parsed and inspected; saved outputs are present
+4,notebooks\04_feature_engineering.ipynb,VERIFIED,16,16,16,0,python3,3.13.12,False,False,Parsed and inspected; saved outputs are present
+5,notebooks\05_baseline_ml.ipynb,VERIFIED,10,10,10,0,python3,3.13.12,False,True,Parsed and inspected; saved outputs are present
+6,notebooks\06_improved_ml_comparison.ipynb,VERIFIED,9,9,9,0,python3,3.13.12,False,True,Parsed and inspected; saved outputs are present
+7,notebooks\07_ablation_study.ipynb,VERIFIED,16,16,16,0,python3,3.13.12,False,True,Parsed and inspected; saved outputs are present
+8,notebooks\08_interpretation_robustness.ipynb,VERIFIED,18,18,18,0,python3,3.13.12,False,True,Parsed and inspected; saved outputs are present

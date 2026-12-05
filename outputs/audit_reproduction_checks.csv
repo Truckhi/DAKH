@@ -1,0 +1,10 @@
+﻿source,experiment_id,model,status,max_abs_prediction_difference,metric_difference,evidence
+phase6_baseline_reproduction_check,,Dummy,PASS,,2.220446049250313e-16,outputs/phase6_baseline_reproduction_check.csv
+phase6_baseline_reproduction_check,,Ridge,PASS,,0.0,outputs/phase6_baseline_reproduction_check.csv
+phase6_baseline_reproduction_check,,Gradient Boosting,PASS,,0.0,outputs/phase6_baseline_reproduction_check.csv
+phase6_baseline_reproduction_check,,Random Forest,PASS,,0.0,outputs/phase6_baseline_reproduction_check.csv
+phase7_reproduction_check,E0,,PASS,1.7763568394002505e-15,,outputs/phase7_reproduction_check.csv
+phase7_reproduction_check,E7,,PASS,1.7763568394002505e-15,,outputs/phase7_reproduction_check.csv
+phase8_reproduction_check,E0,,PASS,1.7763568394002505e-15,,outputs/phase8_reproduction_check.csv
+phase8_reproduction_check,E5,,PASS,1.7763568394002505e-15,,outputs/phase8_reproduction_check.csv
+phase8_reproduction_check,E7,,PASS,1.7763568394002505e-15,,outputs/phase8_reproduction_check.csv

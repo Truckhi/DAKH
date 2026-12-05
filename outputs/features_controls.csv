@@ -1,0 +1,276 @@
+﻿user_id,degree_level,major,has_prior_knowledge_in_DS,years_of_experience,has_prior_knowledge_in_genai,extent_of_familiar_genai
+3271,4 : Year 4,Software Engineering,1.0,1.0,1.0,4 : Familiar
+3273,4 : Year 4,Software Engineering,0.0,,1.0,4 : Familiar
+3274,4 : Year 4,Software Engineering,0.0,,1.0,4 : Familiar
+3280,4 : Year 4,Software Engineering,0.0,0.0,1.0,4 : Familiar
+3284,4 : Year 4,Software Engineering,0.0,,1.0,4 : Familiar
+3289,2 : Year 2,Information Technology,1.0,4.0,1.0,3 : Neutral
+3293,4 : Year 4,Software Engineering,,,,
+3295,2 : Year 2,Business Information System,0.0,,0.0,3 : Neutral
+3301,4 : Year 4,Computer Science,1.0,2.0,1.0,3 : Neutral
+3311,2 : Year 2,Master in Business Information Technology,0.0,0.0,1.0,4 : Familiar
+3320,2 : Year 2,Masters in Business Information Systems,0.0,0.0,1.0,3 : Neutral
+3325,2 : Year 2,Information Technology,1.0,2.0,1.0,4 : Familiar
+3326,2 : Year 2,mbis,0.0,0.0,1.0,5 : Very Familiar
+3329,2 : Year 2,business information systems,0.0,,1.0,3 : Neutral
+3331,4 : Year 4,Software Engineering,0.0,,1.0,4 : Familiar
+3338,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3340,1 : Year 1,Data Science,0.0,0.0,1.0,4 : Familiar
+3342,1 : Year 1,Data Science,1.0,1.0,1.0,4 : Familiar
+3343,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3347,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3350,1 : Year 1,Artificial Intelligence,0.0,,0.0,1 : Very unfamiliar
+3351,2 : Year 2,Business Information Systems,0.0,,1.0,3 : Neutral
+3352,1 : Year 1,Information Technology,0.0,,1.0,4 : Familiar
+3353,1 : Year 1,Computer Science,0.0,,1.0,3 : Neutral
+3355,2 : Year 2,Data Science,0.0,,1.0,3 : Neutral
+3356,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3357,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3358,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3361,,,,,,
+3362,1 : Year 1,Data Science,1.0,6.0,1.0,3 : Neutral
+3365,1 : Year 1,Data Science,0.0,0.0,0.0,3 : Neutral
+3367,1 : Year 1,Data Science,1.0,1.0,1.0,4 : Familiar
+3370,1 : Year 1,Data Science,1.0,1.0,1.0,4 : Familiar
+3372,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3373,1 : Year 1,Data Science,,,,
+3378,1 : Year 1,Datat Science,,,,
+3379,1 : Year 1,Data Science,0.0,,0.0,2 : Unfamiliar
+3380,1 : Year 1,Data Science,0.0,,1.0,5 : Very Familiar
+3382,1 : Year 1,Data Science,0.0,,1.0,5 : Very Familiar
+3386,1 : Year 1,Data science,,0.0,,
+3387,2 : Year 2,Business Information System,0.0,0.0,1.0,4 : Familiar
+3388,2 : Year 2,Information Technology,0.0,,0.0,3 : Neutral
+3390,1 : Year 1,Data science,0.0,,1.0,3 : Neutral
+3392,2 : Year 2,Information Technology,0.0,,1.0,3 : Neutral
+3393,1 : Year 1,Cybersecurity,1.0,2.0,1.0,5 : Very Familiar
+3394,1 : Year 1,Data science,0.0,,0.0,
+3395,1 : Year 1,Data science,0.0,,1.0,4 : Familiar
+3396,4 : Year 4,Bachelor of Software Engineering,1.0,1.0,1.0,4 : Familiar
+3397,2 : Year 2,Information Technology,1.0,1.0,1.0,4 : Familiar
+3398,2 : Year 2,Business Information Systems,1.0,1.0,1.0,4 : Familiar
+3400,1 : Year 1,Data Science,1.0,3.0,1.0,5 : Very Familiar
+3402,1 : Year 1,Master of Data Science,,0.0,,2 : Unfamiliar
+3403,1 : Year 1,Data Science,1.0,0.6,1.0,4 : Familiar
+3406,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3407,1 : Year 1,Data Science,1.0,1.0,1.0,4 : Familiar
+3409,2 : Year 2,Information Technology,0.0,0.0,1.0,4 : Familiar
+3411,1 : Year 1,Data Science,0.0,,1.0,5 : Very Familiar
+3412,1 : Year 1,Data Science,0.0,,1.0,2 : Unfamiliar
+3413,2 : Year 2,Business Information Systems,0.0,,1.0,3 : Neutral
+3415,1 : Year 1,Information Technology,0.0,0.0,1.0,2 : Unfamiliar
+3416,1 : Year 1,Data Science ,1.0,2.0,1.0,3 : Neutral
+3420,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3423,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3424,1 : Year 1,Data Science,1.0,4.0,1.0,4 : Familiar
+3426,1 : Year 1,Data Science,0.0,0.0,1.0,5 : Very Familiar
+3428,1 : Year 1,Computer Science,0.0,0.0,1.0,4 : Familiar
+3429,1 : Year 1,Data Science,1.0,1.0,0.0,3 : Neutral
+3431,2 : Year 2,Information Technology,0.0,0.0,1.0,3 : Neutral
+3432,,,1.0,3.0,1.0,4 : Familiar
+3436,4 : Year 4,Software Engineering,0.0,,1.0,4 : Familiar
+3440,2 : Year 2,Business Information Systems,1.0,1.0,1.0,1 : Very unfamiliar
+3442,,IT,,1.0,,
+3445,5 : Others,Software Engineering/Computer Science,1.0,1.0,1.0,4 : Familiar
+3446,1 : Year 1,Data science,0.0,0.0,0.0,2 : Unfamiliar
+3447,,Information Technology,1.0,1.0,0.0,
+3448,2 : Year 2,Data Science,0.0,,1.0,3 : Neutral
+3449,2 : Year 2,Information Technology,0.0,,1.0,3 : Neutral
+3450,1 : Year 1,Information Technology,0.0,0.0,1.0,4 : Familiar
+3451,1 : Year 1,Data Science,0.0,0.0,1.0,3 : Neutral
+3452,1 : Year 1,Data Science,1.0,2.0,1.0,3 : Neutral
+3455,1 : Year 1,Information Technology,0.0,,1.0,4 : Familiar
+3456,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3457,2 : Year 2,Data Science,1.0,1.0,1.0,4 : Familiar
+3458,1 : Year 1,Information Technology,0.0,,1.0,3 : Neutral
+3459,2 : Year 2,Cybersecurity,,,1.0,5 : Very Familiar
+3460,2 : Year 2,Information Technology,0.0,,1.0,3 : Neutral
+3464,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3466,,,,,,
+3467,5 : Others,Software Engineering,0.0,,0.0,2 : Unfamiliar
+3470,2 : Year 2,Information Technology,1.0,1.0,1.0,5 : Very Familiar
+3471,1 : Year 1,Data Science,1.0,1.0,1.0,4 : Familiar
+3472,1 : Year 1,Data Science,1.0,3.0,1.0,4 : Familiar
+3474,4 : Year 4,"Software Engineering, Biochemistry",0.0,,1.0,4 : Familiar
+3475,1 : Year 1,Data Science,,,,
+3476,1 : Year 1,Data Science,0.0,0.0,1.0,3 : Neutral
+3477,1 : Year 1,Data Science,,,1.0,3 : Neutral
+3480,1 : Year 1,Data Science,1.0,2.0,1.0,4 : Familiar
+3482,2 : Year 2,Data Science,0.0,,,
+3483,1 : Year 1,Information Technology,1.0,1.0,0.0,4 : Familiar
+3485,1 : Year 1,Data Science,1.0,2.0,1.0,3 : Neutral
+3486,2 : Year 2,Business Information Systems,,,1.0,4 : Familiar
+3487,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3488,1 : Year 1,Data Science,1.0,1.0,0.0,
+3489,5 : Others,Software Engineering + Business Analytics,1.0,1.0,1.0,3 : Neutral
+3490,1 : Year 1,Data Science,0.0,,0.0,3 : Neutral
+3492,1 : Year 1,Data Science,0.0,,1.0,5 : Very Familiar
+3493,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3496,5 : Others,Computer Science,0.0,,1.0,3 : Neutral
+3498,1 : Year 1,Data Science,1.0,2.0,0.0,4 : Familiar
+3499,2 : Year 2,Business Information System,0.0,,0.0,1 : Very unfamiliar
+3500,1 : Year 1,Data Science,0.0,0.0,0.0,
+3501,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3505,1 : Year 1,Data Science,1.0,1.0,1.0,3 : Neutral
+3507,3 : Year 3,Software Engineering,,0.0,,3 : Neutral
+3511,2 : Year 2,Business Information Systems,0.0,,1.0,3 : Neutral
+3517,1 : Year 1,DATA SCIENCE,1.0,3.0,0.0,4 : Familiar
+3518,1 : Year 1,data science,0.0,,0.0,2 : Unfamiliar
+3519,1 : Year 1,Data Science,1.0,2.0,0.0,3 : Neutral
+3520,1 : Year 1,Data science,0.0,,1.0,3 : Neutral
+3521,1 : Year 1,Data Science,1.0,1.0,1.0,4 : Familiar
+3522,2 : Year 2,Information Technology,0.0,,1.0,3 : Neutral
+3523,2 : Year 2,Information Technology,0.0,,1.0,3 : Neutral
+3524,1 : Year 1,Information Technology,1.0,1.0,1.0,4 : Familiar
+3526,2 : Year 2,IT,1.0,1.0,1.0,5 : Very Familiar
+3530,2 : Year 2,IT,0.0,,1.0,2 : Unfamiliar
+3532,1 : Year 1,Information Technology,0.0,,1.0,4 : Familiar
+3534,1 : Year 1,Data Science,1.0,2.0,1.0,4 : Familiar
+3536,2 : Year 2,Information Technology,0.0,,1.0,4 : Familiar
+3537,1 : Year 1,data science,,,,
+3539,2 : Year 2,Business Information Systems,0.0,,1.0,3 : Neutral
+3540,1 : Year 1,Data science,0.0,,1.0,3 : Neutral
+3542,1 : Year 1,Data Science,0.0,,0.0,
+3544,1 : Year 1,Data Science,1.0,1.0,1.0,4 : Familiar
+3545,1 : Year 1,Data science,0.0,0.0,1.0,4 : Familiar
+3546,1 : Year 1,Information Technology,1.0,2.0,1.0,4 : Familiar
+3547,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3548,1 : Year 1,Data science,0.0,0.0,1.0,5 : Very Familiar
+3549,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3551,2 : Year 2,Business Information Systems,0.0,0.0,1.0,4 : Familiar
+3552,1 : Year 1,Data Science,0.0,0.0,1.0,4 : Familiar
+3553,1 : Year 1,Data Science,,,1.0,3 : Neutral
+3554,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3555,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3557,2 : Year 2,Information Technology,0.0,,1.0,4 : Familiar
+3559,1 : Year 1,Information Technology,0.0,0.0,1.0,4 : Familiar
+3562,2 : Year 2,Information Technology,0.0,0.0,1.0,4 : Familiar
+3563,1 : Year 1,Data Science,0.0,,0.0,3 : Neutral
+3564,1 : Year 1,Data Science,1.0,1.0,1.0,4 : Familiar
+3565,1 : Year 1,data science,0.0,,0.0,3 : Neutral
+3566,5 : Others,Software Engineering,0.0,,1.0,5 : Very Familiar
+3568,1 : Year 1,Data Science,1.0,1.0,1.0,5 : Very Familiar
+3570,1 : Year 1,electronics engineering,0.0,,1.0,5 : Very Familiar
+3571,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3572,2 : Year 2,Data Science,0.0,0.0,1.0,4 : Familiar
+3573,1 : Year 1,Data Science,0.0,0.0,1.0,4 : Familiar
+3575,1 : Year 1,Data Science,1.0,1.0,1.0,4 : Familiar
+3576,4 : Year 4,Data Science,1.0,3.0,1.0,5 : Very Familiar
+3578,1 : Year 1,Data Science,1.0,1.0,1.0,3 : Neutral
+3579,2 : Year 2,Data Science,0.0,,1.0,2 : Unfamiliar
+3582,1 : Year 1,Data Science,1.0,3.0,1.0,5 : Very Familiar
+3585,1 : Year 1,Data science ,0.0,,1.0,4 : Familiar
+3586,5 : Others,Software Engineering,1.0,1.0,1.0,4 : Familiar
+3587,2 : Year 2,Information Technology,0.0,0.0,1.0,3 : Neutral
+3588,1 : Year 1,Data Science,0.0,0.0,1.0,3 : Neutral
+3590,1 : Year 1,Data Science,0.0,,1.0,1 : Very unfamiliar
+3591,1 : Year 1,Data science,0.0,,1.0,4 : Familiar
+3592,2 : Year 2,Information Technology,0.0,,1.0,3 : Neutral
+3596,4 : Year 4,Software Engineering,0.0,,1.0,4 : Familiar
+3597,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3598,1 : Year 1,Data Science,,,1.0,4 : Familiar
+3599,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3600,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3601,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3602,1 : Year 1,Data Science,0.0,0.0,1.0,4 : Familiar
+3603,5 : Others,Software Engineering and Advanced Computer Science,1.0,1.0,1.0,4 : Familiar
+3604,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3605,2 : Year 2,Information Technology,0.0,,1.0,3 : Neutral
+3606,1 : Year 1,Information Technology,0.0,,1.0,4 : Familiar
+3608,1 : Year 1,IT,0.0,,1.0,3 : Neutral
+3609,2 : Year 2,Business information system,0.0,,1.0,3 : Neutral
+3610,1 : Year 1,Data science,0.0,0.0,0.0,2 : Unfamiliar
+3611,1 : Year 1,Data Science,1.0,3.0,1.0,3 : Neutral
+3612,1 : Year 1,DATA SCIENCE,1.0,1.0,1.0,4 : Familiar
+3613,1 : Year 1,AI,0.0,,1.0,3 : Neutral
+3616,1 : Year 1,data science,0.0,,1.0,2 : Unfamiliar
+3617,2 : Year 2,Information Technology,0.0,,1.0,4 : Familiar
+3620,1 : Year 1,Data Science,0.0,0.0,1.0,4 : Familiar
+3622,1 : Year 1,Data Science,1.0,2.0,1.0,4 : Familiar
+3624,1 : Year 1,Data Science,0.0,6.0,0.0,1 : Very unfamiliar
+3627,2 : Year 2,Information Technology,0.0,,1.0,2 : Unfamiliar
+3628,,,,,,
+3632,1 : Year 1,Information Technology,1.0,1.0,1.0,4 : Familiar
+3633,1 : Year 1,Data Science,1.0,3.0,1.0,4 : Familiar
+3635,,,,,,
+3638,,,,,,
+3641,5 : Others,Data Science,1.0,2.0,1.0,4 : Familiar
+3643,1 : Year 1,Data Science,0.0,0.0,1.0,5 : Very Familiar
+3644,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3645,1 : Year 1,Information Technology,0.0,,1.0,3 : Neutral
+3646,1 : Year 1,Data Science,1.0,1.0,1.0,4 : Familiar
+3647,1 : Year 1,Data Science,1.0,2.0,1.0,4 : Familiar
+3648,1 : Year 1,Information Technology,0.0,0.0,1.0,3 : Neutral
+3649,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3651,1 : Year 1,Information Technology,0.0,,0.0,
+3652,1 : Year 1,Artificial Intelligence,,,,
+3654,2 : Year 2,Data Science (Faculty of IT),1.0,1.0,1.0,5 : Very Familiar
+3655,1 : Year 1,Data Science,1.0,1.0,1.0,4 : Familiar
+3656,1 : Year 1,Data Science,0.0,,0.0,3 : Neutral
+3658,1 : Year 1,Master of Data Science,0.0,,1.0,4 : Familiar
+3659,1 : Year 1,Data Science,,0.0,0.0,2 : Unfamiliar
+3660,2 : Year 2,Information Technology,0.0,,1.0,3 : Neutral
+3661,1 : Year 1,Data Science,1.0,3.0,1.0,4 : Familiar
+3662,2 : Year 2,Data Science,0.0,,1.0,4 : Familiar
+3664,2 : Year 2,Business Information System,,,1.0,3 : Neutral
+3666,,Information Technology,,0.0,,
+3668,2 : Year 2,Data science,,,,
+3669,1 : Year 1,Data Science,0.0,,1.0,2 : Unfamiliar
+3670,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3672,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3673,2 : Year 2,business information system,0.0,0.0,1.0,3 : Neutral
+3674,,Data Science,0.0,,1.0,3 : Neutral
+3676,4 : Year 4,Software engineering,,0.0,1.0,4 : Familiar
+3677,1 : Year 1,Data Science,,,1.0,3 : Neutral
+3678,2 : Year 2,Information Technology,0.0,,1.0,5 : Very Familiar
+3680,1 : Year 1,Data Science,1.0,1.0,1.0,4 : Familiar
+3681,2 : Year 2,Information Technology,0.0,,1.0,3 : Neutral
+3682,1 : Year 1,data science,0.0,,1.0,3 : Neutral
+3683,1 : Year 1,Master of Data Science,0.0,,1.0,3 : Neutral
+3684,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3685,1 : Year 1,master of information technology,0.0,,1.0,5 : Very Familiar
+3686,1 : Year 1,Master of data science,0.0,,0.0,
+3687,1 : Year 1,Data science ,0.0,,,3 : Neutral
+3689,,,,,,
+3691,2 : Year 2,Business Information System,0.0,,1.0,3 : Neutral
+3692,2 : Year 2,IT,0.0,0.0,1.0,3 : Neutral
+3695,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3697,1 : Year 1,Data Science,1.0,1.0,0.0,2 : Unfamiliar
+3699,2 : Year 2,business information systems,0.0,,1.0,3 : Neutral
+3700,2 : Year 2,Data Science,1.0,3.0,1.0,4 : Familiar
+3701,1 : Year 1,Information Technology,0.0,,1.0,4 : Familiar
+3702,1 : Year 1,Data Science,0.0,,1.0,5 : Very Familiar
+3703,1 : Year 1,data science,1.0,1.0,0.0,2 : Unfamiliar
+3705,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3707,2 : Year 2,BIS,0.0,,0.0,
+3708,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3711,2 : Year 2,nformation Technology,1.0,1.0,1.0,3 : Neutral
+3713,2 : Year 2,Information Technology,0.0,,1.0,3 : Neutral
+3714,5 : Others,Software Engineering,,,,
+3715,2 : Year 2,IT,,,,
+3719,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3721,1 : Year 1,data science,0.0,,1.0,2 : Unfamiliar
+3723,1 : Year 1,Business Information Technology,0.0,,1.0,3 : Neutral
+3725,1 : Year 1,Data Sciences,0.0,,0.0,2 : Unfamiliar
+3726,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3729,2 : Year 2,INFORMATION TECHNOLOGY,,,1.0,4 : Familiar
+3735,1 : Year 1, Information Technology,0.0,,1.0,3 : Neutral
+3738,2 : Year 2,data science,0.0,,1.0,4 : Familiar
+3744,,,,,,
+3748,2 : Year 2,Information Technology,1.0,1.0,1.0,4 : Familiar
+3751,1 : Year 1,data science,0.0,0.0,0.0,2 : Unfamiliar
+3752,1 : Year 1,Data Science,0.0,,,
+3753,2 : Year 2,Software Development,1.0,2.0,0.0,1 : Very unfamiliar
+3754,,,0.0,,1.0,3 : Neutral
+3755,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
+3756,1 : Year 1,Data Science,0.0,,1.0,4 : Familiar
+3757,2 : Year 2,Information Technology,0.0,,1.0,3 : Neutral
+3760,1 : Year 1,Data Science,,0.0,,
+3761,2 : Year 2,IT,0.0,,1.0,3 : Neutral
+3763,2 : Year 2,Data Science,0.0,,1.0,3 : Neutral
+3764,1 : Year 1,Data Science,0.0,,1.0,2 : Unfamiliar
+3771,1 : Year 1,Data Science,1.0,1.0,1.0,4 : Familiar
+3772,2 : Year 2,Information Technology,0.0,,1.0,3 : Neutral
+3775,1 : Year 1,Data Science,0.0,0.0,1.0,3 : Neutral
+3776,1 : Year 1,Business Information Systems,0.0,,1.0,3 : Neutral
+3779,1 : Year 1,Data Science,0.0,,1.0,3 : Neutral
