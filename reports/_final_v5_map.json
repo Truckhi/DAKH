@@ -1,0 +1,590 @@
+[
+  {
+    "key": "heading-1",
+    "kind": "heading",
+    "level": 1,
+    "title": "Chương 1 Giới thiệu",
+    "page": "1"
+  },
+  {
+    "key": "heading-2",
+    "kind": "heading",
+    "level": 2,
+    "title": "1.1. Bối cảnh đề tài",
+    "page": "1"
+  },
+  {
+    "key": "heading-3",
+    "kind": "heading",
+    "level": 2,
+    "title": "1.2. Phát biểu bài toán",
+    "page": "1"
+  },
+  {
+    "key": "heading-4",
+    "kind": "heading",
+    "level": 2,
+    "title": "1.3. Các thách thức",
+    "page": "2"
+  },
+  {
+    "key": "heading-5",
+    "kind": "heading",
+    "level": 2,
+    "title": "1.4. Mục tiêu và câu hỏi nghiên cứu",
+    "page": "2"
+  },
+  {
+    "key": "heading-6",
+    "kind": "heading",
+    "level": 2,
+    "title": "1.5. Nội dung nghiên cứu",
+    "page": "3"
+  },
+  {
+    "key": "heading-7",
+    "kind": "heading",
+    "level": 2,
+    "title": "1.6. Phạm vi nghiên cứu",
+    "page": "3"
+  },
+  {
+    "key": "heading-8",
+    "kind": "heading",
+    "level": 2,
+    "title": "1.7. Cấu trúc báo cáo",
+    "page": "3"
+  },
+  {
+    "key": "heading-9",
+    "kind": "heading",
+    "level": 1,
+    "title": "Chương 2 Cơ sở lý thuyết và tổng quan nghiên cứu",
+    "page": "4"
+  },
+  {
+    "key": "heading-10",
+    "kind": "heading",
+    "level": 2,
+    "title": "2.1. Generative AI trong giáo dục",
+    "page": "4"
+  },
+  {
+    "key": "heading-11",
+    "kind": "heading",
+    "level": 2,
+    "title": "2.2. Phân tích học tập từ dấu vết hành vi",
+    "page": "4"
+  },
+  {
+    "key": "heading-12",
+    "kind": "heading",
+    "level": 2,
+    "title": "2.3. Bài toán hồi quy",
+    "page": "5"
+  },
+  {
+    "key": "heading-13",
+    "kind": "heading",
+    "level": 2,
+    "title": "2.4. Các mô hình học máy sử dụng",
+    "page": "6"
+  },
+  {
+    "key": "heading-14",
+    "kind": "heading",
+    "level": 2,
+    "title": "2.5. Xây dựng đặc trưng và phân tích chuỗi",
+    "page": "7"
+  },
+  {
+    "key": "heading-15",
+    "kind": "heading",
+    "level": 2,
+    "title": "2.6. Các phương pháp đánh giá mô hình",
+    "page": "7"
+  },
+  {
+    "key": "heading-16",
+    "kind": "heading",
+    "level": 2,
+    "title": "2.7. Giải thích mô hình và đánh giá độ vững",
+    "page": "8"
+  },
+  {
+    "key": "heading-17",
+    "kind": "heading",
+    "level": 2,
+    "title": "2.8. Tổng quan nghiên cứu liên quan",
+    "page": "9"
+  },
+  {
+    "key": "table-18",
+    "kind": "table",
+    "level": 0,
+    "title": "Bảng 2.1. Tổng hợp các nghiên cứu liên quan đến đề tài.",
+    "page": "9"
+  },
+  {
+    "key": "heading-19",
+    "kind": "heading",
+    "level": 1,
+    "title": "Chương 3 Phương pháp nghiên cứu",
+    "page": "10"
+  },
+  {
+    "key": "heading-20",
+    "kind": "heading",
+    "level": 2,
+    "title": "3.1. Tổng quan quy trình nghiên cứu",
+    "page": "10"
+  },
+  {
+    "key": "figure-21",
+    "kind": "figure",
+    "level": 0,
+    "title": "Hình 3.1. Quy trình nghiên cứu từ dữ liệu FLoRA đến đánh giá và kiểm định.",
+    "page": "10"
+  },
+  {
+    "key": "heading-22",
+    "kind": "heading",
+    "level": 2,
+    "title": "3.2. Mô tả dữ liệu FLoRA",
+    "page": "10"
+  },
+  {
+    "key": "table-23",
+    "kind": "table",
+    "level": 0,
+    "title": "Bảng 3.1. Nguồn dữ liệu và vai trò.",
+    "page": "11"
+  },
+  {
+    "key": "heading-24",
+    "kind": "heading",
+    "level": 2,
+    "title": "3.3. Chuẩn bị dữ liệu",
+    "page": "11"
+  },
+  {
+    "key": "table-25",
+    "kind": "table",
+    "level": 0,
+    "title": "Bảng 3.2. Quy mô và phạm vi đối chiếu dữ liệu gốc.",
+    "page": "12"
+  },
+  {
+    "key": "heading-26",
+    "kind": "heading",
+    "level": 2,
+    "title": "3.4. Phân tích khám phá dữ liệu",
+    "page": "13"
+  },
+  {
+    "key": "heading-27",
+    "kind": "heading",
+    "level": 2,
+    "title": "3.5. Xây dựng đặc trưng",
+    "page": "13"
+  },
+  {
+    "key": "table-28",
+    "kind": "table",
+    "level": 0,
+    "title": "Bảng 3.3. Nhóm đặc trưng và phép tính đại diện.",
+    "page": "14"
+  },
+  {
+    "key": "heading-29",
+    "kind": "heading",
+    "level": 3,
+    "title": "3.5.1. Hội thoại và mục đích sử dụng (B)",
+    "page": "14"
+  },
+  {
+    "key": "heading-30",
+    "kind": "heading",
+    "level": 3,
+    "title": "3.5.2. Quá trình thao tác (P)",
+    "page": "14"
+  },
+  {
+    "key": "heading-31",
+    "kind": "heading",
+    "level": 3,
+    "title": "3.5.3. Chuỗi hành động (S)",
+    "page": "15"
+  },
+  {
+    "key": "heading-32",
+    "kind": "heading",
+    "level": 3,
+    "title": "3.5.4. Chú thích (A)",
+    "page": "15"
+  },
+  {
+    "key": "heading-33",
+    "kind": "heading",
+    "level": 2,
+    "title": "3.6. Tiền xử lý cho học máy",
+    "page": "16"
+  },
+  {
+    "key": "heading-34",
+    "kind": "heading",
+    "level": 2,
+    "title": "3.7. Xây dựng mô hình học máy cơ sở",
+    "page": "16"
+  },
+  {
+    "key": "heading-35",
+    "kind": "heading",
+    "level": 2,
+    "title": "3.8. Mô hình học máy cải tiến",
+    "page": "16"
+  },
+  {
+    "key": "heading-36",
+    "kind": "heading",
+    "level": 2,
+    "title": "3.9. Nghiên cứu loại bỏ nhóm đặc trưng",
+    "page": "17"
+  },
+  {
+    "key": "table-37",
+    "kind": "table",
+    "level": 0,
+    "title": "Bảng 3.4. Tám cấu hình Ridge và số predictor sau lọc.",
+    "page": "17"
+  },
+  {
+    "key": "heading-38",
+    "kind": "heading",
+    "level": 2,
+    "title": "3.10. Giải thích mô hình và đánh giá độ ổn định",
+    "page": "17"
+  },
+  {
+    "key": "heading-39",
+    "kind": "heading",
+    "level": 2,
+    "title": "3.11. Kiểm định kỹ thuật",
+    "page": "18"
+  },
+  {
+    "key": "heading-40",
+    "kind": "heading",
+    "level": 1,
+    "title": "Chương 4 Thực nghiệm và đánh giá",
+    "page": "19"
+  },
+  {
+    "key": "heading-41",
+    "kind": "heading",
+    "level": 2,
+    "title": "4.1. Thiết lập thực nghiệm",
+    "page": "19"
+  },
+  {
+    "key": "heading-42",
+    "kind": "heading",
+    "level": 2,
+    "title": "4.2. Kết quả khám phá dữ liệu",
+    "page": "19"
+  },
+  {
+    "key": "table-43",
+    "kind": "table",
+    "level": 0,
+    "title": "Bảng 4.1. Thống kê mô tả và kết quả phân tích khám phá dữ liệu.",
+    "page": "20"
+  },
+  {
+    "key": "figure-44",
+    "kind": "figure",
+    "level": 0,
+    "title": "Hình 4.1. Phân bố và biểu đồ hộp của điểm bài đề xuất",
+    "page": "20"
+  },
+  {
+    "key": "figure-45",
+    "kind": "figure",
+    "level": 0,
+    "title": "Hình 4.2. Phân bố số lượt hỏi và nhãn ý định",
+    "page": "21"
+  },
+  {
+    "key": "figure-46",
+    "kind": "figure",
+    "level": 0,
+    "title": "Hình 4.3. Tần suất các nhóm sự kiện hệ thống",
+    "page": "21"
+  },
+  {
+    "key": "figure-47",
+    "kind": "figure",
+    "level": 0,
+    "title": "Hình 4.4. Tương quan Spearman giữa các chỉ báo EDA và điểm",
+    "page": "22"
+  },
+  {
+    "key": "heading-48",
+    "kind": "heading",
+    "level": 2,
+    "title": "4.3. Kết quả mô hình cơ sở",
+    "page": "22"
+  },
+  {
+    "key": "table-49",
+    "kind": "table",
+    "level": 0,
+    "title": "Bảng 4.2. Kết quả 25 outer folds trên B (đơn vị MAE/RMSE: điểm).",
+    "page": "22"
+  },
+  {
+    "key": "heading-50",
+    "kind": "heading",
+    "level": 2,
+    "title": "4.4. Kết quả mô hình cải tiến",
+    "page": "23"
+  },
+  {
+    "key": "table-51",
+    "kind": "table",
+    "level": 0,
+    "title": "Bảng 4.3. Ridge trong bốn biểu diễn giai đoạn 6.",
+    "page": "23"
+  },
+  {
+    "key": "table-52",
+    "kind": "table",
+    "level": 0,
+    "title": "Bảng 4.4. MAE trung bình của cả bốn thuật toán trong giai đoạn 6.",
+    "page": "24"
+  },
+  {
+    "key": "heading-53",
+    "kind": "heading",
+    "level": 2,
+    "title": "4.5. Kết quả loại bỏ nhóm đặc trưng E0–E7",
+    "page": "24"
+  },
+  {
+    "key": "table-54",
+    "kind": "table",
+    "level": 0,
+    "title": "Bảng 4.5. Ridge theo nhóm đặc trưng (trung bình 25 outer folds).",
+    "page": "24"
+  },
+  {
+    "key": "figure-55",
+    "kind": "figure",
+    "level": 0,
+    "title": "Hình 4.5. MAE trung bình của tám cấu hình Ridge và mốc Dummy",
+    "page": "25"
+  },
+  {
+    "key": "heading-56",
+    "kind": "heading",
+    "level": 2,
+    "title": "4.6. Giải thích mô hình",
+    "page": "25"
+  },
+  {
+    "key": "table-57",
+    "kind": "table",
+    "level": 0,
+    "title": "Bảng 4.6. Năm cột có mean permutation importance cao nhất trong E5.",
+    "page": "26"
+  },
+  {
+    "key": "figure-58",
+    "kind": "figure",
+    "level": 0,
+    "title": "Hình 4.6. Các đặc trưng có permutation importance cao nhất",
+    "page": "26"
+  },
+  {
+    "key": "figure-59",
+    "kind": "figure",
+    "level": 0,
+    "title": "Hình 4.7. Permutation importance theo nhóm",
+    "page": "27"
+  },
+  {
+    "key": "figure-60",
+    "kind": "figure",
+    "level": 0,
+    "title": "Hình 4.8. Hệ số Ridge chuẩn hóa qua 25 folds của E5",
+    "page": "27"
+  },
+  {
+    "key": "heading-61",
+    "kind": "heading",
+    "level": 2,
+    "title": "4.7. Độ vững và phân tích sai số",
+    "page": "28"
+  },
+  {
+    "key": "table-62",
+    "kind": "table",
+    "level": 0,
+    "title": "Bảng 4.7. Bootstrap 2.000 lần ở cấp 275 sinh viên cho ΔMAE (ứng viên − đối chứng).",
+    "page": "28"
+  },
+  {
+    "key": "figure-63",
+    "kind": "figure",
+    "level": 0,
+    "title": "Hình 4.9. Phân bố bootstrap của chênh lệch MAE E5−Dummy",
+    "page": "28"
+  },
+  {
+    "key": "table-64",
+    "kind": "table",
+    "level": 0,
+    "title": "Bảng 4.8. Sai số E5 và Dummy theo vùng điểm thật.",
+    "page": "29"
+  },
+  {
+    "key": "figure-65",
+    "kind": "figure",
+    "level": 0,
+    "title": "Hình 4.10. Sai số theo vùng điểm thật",
+    "page": "29"
+  },
+  {
+    "key": "figure-66",
+    "kind": "figure",
+    "level": 0,
+    "title": "Hình 4.11. Chênh lệch lỗi của E5 so với E0 ở cấp sinh viên",
+    "page": "30"
+  },
+  {
+    "key": "figure-67",
+    "kind": "figure",
+    "level": 0,
+    "title": "Hình 4.12. Chênh lệch MAE ghép theo outer fold",
+    "page": "30"
+  },
+  {
+    "key": "heading-68",
+    "kind": "heading",
+    "level": 2,
+    "title": "4.8. Kiểm định và khả năng tái lập",
+    "page": "31"
+  },
+  {
+    "key": "table-69",
+    "kind": "table",
+    "level": 0,
+    "title": "Bảng 4.9. Phạm vi và kết quả các phép kiểm định chính.",
+    "page": "31"
+  },
+  {
+    "key": "heading-70",
+    "kind": "heading",
+    "level": 2,
+    "title": "4.9. Thảo luận",
+    "page": "32"
+  },
+  {
+    "key": "heading-71",
+    "kind": "heading",
+    "level": 3,
+    "title": "4.9.1. Tính hợp lệ của phép đo",
+    "page": "33"
+  },
+  {
+    "key": "heading-72",
+    "kind": "heading",
+    "level": 3,
+    "title": "4.9.2. Tính hợp lệ của so sánh mô hình",
+    "page": "33"
+  },
+  {
+    "key": "heading-73",
+    "kind": "heading",
+    "level": 3,
+    "title": "4.9.3. Phạm vi khái quát hóa và ứng dụng",
+    "page": "34"
+  },
+  {
+    "key": "heading-74",
+    "kind": "heading",
+    "level": 1,
+    "title": "Chương 5 Kết luận",
+    "page": "35"
+  },
+  {
+    "key": "heading-75",
+    "kind": "heading",
+    "level": 2,
+    "title": "5.1. Tổng kết công việc thực hiện",
+    "page": "35"
+  },
+  {
+    "key": "heading-76",
+    "kind": "heading",
+    "level": 2,
+    "title": "5.2. Đóng góp nghiên cứu",
+    "page": "35"
+  },
+  {
+    "key": "heading-77",
+    "kind": "heading",
+    "level": 2,
+    "title": "5.3. Hạn chế",
+    "page": "36"
+  },
+  {
+    "key": "heading-78",
+    "kind": "heading",
+    "level": 2,
+    "title": "5.4. Hướng phát triển",
+    "page": "36"
+  },
+  {
+    "key": "heading-79",
+    "kind": "heading",
+    "level": 1,
+    "title": "TÀI LIỆU THAM KHẢO",
+    "page": "37"
+  },
+  {
+    "key": "heading-80",
+    "kind": "heading",
+    "level": 1,
+    "title": "PHỤ LỤC",
+    "page": "38"
+  },
+  {
+    "key": "heading-81",
+    "kind": "heading",
+    "level": 2,
+    "title": "Phụ lục A. Cấu hình siêu tham số đã sử dụng",
+    "page": "38"
+  },
+  {
+    "key": "table-82",
+    "kind": "table",
+    "level": 0,
+    "title": "Bảng PL.1. Các cấu hình trong inner CV của giai đoạn 5–6.",
+    "page": "38"
+  },
+  {
+    "key": "heading-83",
+    "kind": "heading",
+    "level": 2,
+    "title": "Phụ lục B. Đối chiếu kết quả lọc theo fold",
+    "page": "39"
+  },
+  {
+    "key": "table-84",
+    "kind": "table",
+    "level": 0,
+    "title": "Bảng PL.2. Kiểm tra kết quả E0–E7 sau khi đưa lọc hằng/trùng vào train fold.",
+    "page": "39"
+  }
+]

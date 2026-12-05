@@ -1,0 +1,19 @@
+# Research source data and participant-level generated data stay local.
+/data/raw/
+/outputs/
+
+# Generated layout inspection images and Python caches.
+/reports/_layout_inspect/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Local environments and editor files.
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx

@@ -1,0 +1,1079 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Báo cáo dự án khoa học</title><style>
+    @page { size: A4; margin: 25mm 20mm 25mm 30mm;
+      @bottom-center { content: counter(page); font-family: 'Times New Roman'; font-size: 9pt; color: #555; }
+    }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: 'Times New Roman', serif; font-size: 13pt; line-height: 1.5; color: #111; }
+    p { margin: 0 0 10pt; text-align: justify; orphans: 3; widows: 3; }
+    h1, h2, h3 { font-weight: bold; break-after: avoid; page-break-after: avoid; }
+    h1 { font-size: 18pt; text-transform: uppercase; margin: 0 0 18pt; }
+    h1.chapter { break-before: page; page-break-before: always; }
+    h2 { font-size: 15pt; margin: 20pt 0 10pt; }
+    h3 { font-size: 13pt; margin: 15pt 0 8pt; }
+    ul, ol { margin: 6pt 0 12pt 20pt; padding-left: 8pt; }
+    li { margin-bottom: 4pt; }
+    a { color: #111; text-decoration: none; }
+    code { font-family: 'Consolas', 'Courier New', monospace; font-size: 9.5pt; overflow-wrap: anywhere; }
+    blockquote { border-left: 2pt solid #777; margin-left: 0; padding-left: 10pt; color: #333; }
+    table { width: 100%; border-collapse: collapse; font-size: 10.5pt; line-height: 1.35; margin: 12pt 0 16pt; table-layout: auto; }
+    th, td { border: 0.6pt solid #777; padding: 5pt 6pt; vertical-align: top; overflow-wrap: anywhere; }
+    th { background: #ececec; font-weight: bold; }
+    tr { break-inside: avoid; page-break-inside: avoid; }
+    img { max-width: 100%; max-height: 185mm; object-fit: contain; display: block; margin: 12pt auto; break-inside: avoid; }
+    img.inline-math { display: inline-block; vertical-align: middle; margin: 0 1pt; max-height: 21pt; width: auto; }
+    .flow { border: 1px solid #888; padding: 8pt; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6pt; margin: 8pt 0; }
+    .flow span { border: 1px solid #555; border-radius: 4pt; padding: 5pt; background: #f1f4f7; text-align: center; font-size: 9pt; }
+    .flow b { font-size: 13pt; }
+    .cover { page-break-after: always; min-height: 235mm; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .cover .institution { margin-top: 8mm; font-size: 14pt; font-weight: bold; text-transform: uppercase; }
+    .cover .faculty { margin-top: 5mm; font-size: 12pt; text-transform: uppercase; }
+    .cover .cover-kind { margin-top: 35mm; font-size: 17pt; font-weight: bold; }
+    .cover h1 { margin-top: 15mm; font-size: 17pt; line-height: 1.4; max-width: 160mm; }
+    .cover-table { margin-top: 25mm; width: 140mm; font-size: 12pt; text-align: left; }
+    .cover-table th, .cover-table td { border: none; background: transparent; padding: 4pt; }
+    .cover-table th { width: 52mm; }
+    .cover-place { margin-top: auto; padding-bottom: 5mm; font-size: 12pt; }
+    </style></head><body><section class="cover">
+      <div class="institution">Trường Đại học Công Nghệ</div>
+      <div class="faculty"></div>
+      <div class="cover-kind">BÁO CÁO DỰ ÁN KHOA HỌC — BẢN NHÁP</div>
+      <h1>PHÂN TÍCH VÀ DỰ ĐOÁN KẾT QUẢ HỌC TẬP CỦA SINH VIÊN DỰA TRÊN HÀNH VI SỬ DỤNG GENERATIVE AI TRONG QUÁ TRÌNH LÀM BÀI</h1>
+      <table class="cover-table"><tr><th>Cơ sở đào tạo</th><td>Trường Đại học Công Nghệ</td></tr><tr><th>Người thực hiện</th><td>Trần Minh Trúc</td></tr><tr><th>Mã sinh viên</th><td>24021648</td></tr><tr><th>Lớp/ngành</th><td>CS4 - K69</td></tr><tr><th>Giảng viên hướng dẫn</th><td>PGS. TS. Nguyễn Việt Anh</td></tr></table>
+      <div class="cover-place">Hà Nội, năm 2026</div>
+    </section><h2 id="tóm-tắt">TÓM TẮT</h2>
+<p>Nghiên cứu xem xét khả năng dự đoán <strong>hồi cứu</strong> điểm bài đề xuất dự án (<code>proposal_score</code>) từ dấu vết sử dụng GenAI và hoạt động trên nền tảng FLoRA. Dữ liệu gồm 275 sinh viên, mỗi người một quan sát; điểm nằm trong khoảng 0–15. Các nhóm đặc trưng gồm hội thoại/prompt (B), hành động và thời lượng (P), chuỗi hành động (S), và annotation (A). Nhóm nghiên cứu xây dựng mốc DummyRegressor và so sánh Ridge, Random Forest, Gradient Boosting bằng đánh giá chéo lồng nhau: 5 outer folds lặp 5 lần, inner 5 folds để chọn siêu tham số. Sau đó, tám cấu hình E0–E7 dùng cùng Ridge để khảo sát đóng góp của các nhóm đặc trưng. [Nguồn dữ liệu và phương pháp: <code>outputs/audit_dataset_integrity.csv</code>; <code>notebooks/05_baseline_ml.ipynb</code>, ô mã 5–7; <code>outputs/phase7_feature_group_audit.csv</code>.]</p>
+<p>Trong baseline, Dummy có MAE trung bình 1,5191; Ridge 1,5229; Random Forest 1,5939; Gradient Boosting 1,5577. Trong tám cấu hình ablation, E5 (B+P+A, 88 predictor sau lọc) có MAE thấp nhất 1,5126, giảm 0,0104 so với E0 và 0,0065 so với Dummy. Tuy nhiên, R² trung bình của E5 là -0,0648; khoảng bootstrap 95% cho chênh lệch MAE E5−E0 là [-0,0312; 0,0110], chứa 0. Vì vậy, dữ liệu chỉ cho thấy một lợi thế quan sát được rất nhỏ, chưa đủ chứng minh cải thiện ổn định hay khả năng tổng quát hóa. Kiểm định Phase 10 cho thấy kết quả E0–E7 không đổi về mặt số học khi lọc hằng/trùng trong từng train fold; tái lập toàn bộ từ raw đến Phase 8 và kiểm định ngoài dữ liệu FLoRA chưa được xác minh. [Nguồn: <code>outputs/baseline_model_results.csv</code>; <code>outputs/phase7_ablation_results.csv</code>; <code>outputs/phase8_bootstrap_uncertainty.csv</code>; <code>outputs/remediation_final_validation.md</code>.]</p>
+<p><strong>Từ khóa:</strong> Generative AI; FLoRA; learning analytics; hồi quy điểm; hành vi học tập; đánh giá chéo lồng nhau.</p>
+<h2 id="lời-cảm-ơn">LỜI CẢM ƠN</h2>
+<p>Người thực hiện xin cảm ơn giảng viên hướng dẫn vì những góp ý trong quá trình thực hiện đề tài. Xin cảm ơn nhóm tác giả đã công bố bộ dữ liệu FLoRA, tạo điều kiện để dự án thực hiện các phân tích và kiểm định được trình bày trong báo cáo.</p>
+<h2 id="mục-lục">MỤC LỤC</h2>
+<ul>
+<li><a href="#ch%C6%B0%C6%A1ng-1-gi%E1%BB%9Bi-thi%E1%BB%87u">Chương 1. Giới thiệu</a></li>
+<li><a href="#ch%C6%B0%C6%A1ng-2-c%C6%A1-s%E1%BB%9F-l%C3%BD-thuy%E1%BA%BFt-v%C3%A0-t%E1%BB%95ng-quan-nghi%C3%AAn-c%E1%BB%A9u">Chương 2. Cơ sở lý thuyết và tổng quan nghiên cứu</a></li>
+<li><a href="#ch%C6%B0%C6%A1ng-3-ph%C6%B0%C6%A1ng-ph%C3%A1p-nghi%C3%AAn-c%E1%BB%A9u">Chương 3. Phương pháp nghiên cứu</a></li>
+<li><a href="#ch%C6%B0%C6%A1ng-4-th%E1%BB%B1c-nghi%E1%BB%87m-v%C3%A0-%C4%91%C3%A1nh-gi%C3%A1">Chương 4. Thực nghiệm và đánh giá</a></li>
+<li><a href="#ch%C6%B0%C6%A1ng-5-k%E1%BA%BFt-lu%E1%BA%ADn">Chương 5. Kết luận</a></li>
+<li><a href="#t%C3%A0i-li%E1%BB%87u-tham-kh%E1%BA%A3o">Tài liệu tham khảo</a></li>
+<li><a href="#ph%E1%BB%A5-l%E1%BB%A5c">Phụ lục</a></li>
+</ul>
+<h2 id="danh-sách-bảng">DANH SÁCH BẢNG</h2>
+<ol>
+<li>Bảng 2.1. Các công trình liên quan đã xác minh.</li>
+<li>Bảng 3.1. Nguồn dữ liệu và vai trò.</li>
+<li>Bảng 3.2. Nhóm đặc trưng và phép tính đại diện.</li>
+<li>Bảng 3.3. Tám cấu hình Ridge E0–E7.</li>
+<li>Bảng 3.4. Quy mô và kiểm tra nguồn raw.</li>
+<li>Bảng 4.1. Các mô tả EDA đã lưu.</li>
+<li>Bảng 4.2. Kết quả baseline.</li>
+<li>Bảng 4.3. Ridge theo bốn biểu diễn Phase 6.</li>
+<li>Bảng 4.4. MAE của bốn thuật toán Phase 6.</li>
+<li>Bảng 4.5. Kết quả ablation E0–E7.</li>
+<li>Bảng 4.6. Top permutation importance trong E5.</li>
+<li>Bảng 4.7. Bootstrap cho chênh lệch MAE.</li>
+<li>Bảng 4.8. Sai số theo vùng điểm.</li>
+<li>Bảng 4.9. Kết quả kiểm định.</li>
+<li>Bảng PL.1. Các cấu hình siêu tham số đã chạy.</li>
+<li>Bảng PL.2. Đối chiếu fold-safe E0–E7.</li>
+</ol>
+<h2 id="danh-sách-hình-vẽ">DANH SÁCH HÌNH VẼ</h2>
+<ol>
+<li>Hình 3.1. Pipeline nghiên cứu (sơ đồ tổng hợp từ code).</li>
+<li>Hình 4.1. Phân bố điểm đề xuất.</li>
+<li>Hình 4.2. Prompt và nhãn ý định.</li>
+<li>Hình 4.3. Nhóm sự kiện hệ thống.</li>
+<li>Hình 4.4. Tương quan EDA.</li>
+<li>Hình 4.5. So sánh MAE E0–E7.</li>
+<li>Hình 4.6. Permutation importance theo cột.</li>
+<li>Hình 4.7. Permutation importance theo nhóm.</li>
+<li>Hình 4.8. Hệ số Ridge qua folds.</li>
+<li>Hình 4.9. Phân bố bootstrap E5−Dummy.</li>
+<li>Hình 4.10. Sai số theo vùng điểm.</li>
+<li>Hình 4.11. Chênh lệch lỗi ở cấp sinh viên.</li>
+<li>Hình 4.12. Chênh lệch MAE theo outer fold.</li>
+</ol>
+<h1 class="chapter" id="chương-1-giới-thiệu">CHƯƠNG 1. GIỚI THIỆU</h1>
+<h2 id="11-bối-cảnh-đề-tài">1.1. Bối cảnh đề tài</h2>
+<p>GenAI có thể hỗ trợ người học tìm thông tin, đặt câu hỏi, nhận phản hồi và xây dựng sản phẩm học tập. Việc chỉ đếm số lần hỏi chatbot khó mô tả đầy đủ cách người học đọc, viết, quay lại phản hồi hay chú thích tài liệu. Bộ FLoRA ghi nhận đồng thời hội thoại với GenAI, thao tác trên hệ thống và bản đề xuất có điểm đánh giá, tạo điều kiện xem xét các dấu vết đó trong cùng một nhiệm vụ [1]. Nghiên cứu hiện tại sử dụng dữ liệu FLoRA để kiểm tra một câu hỏi hẹp hơn: các đặc trưng hành vi có giúp dự đoán điểm bài đề xuất trong đánh giá nội bộ hay không. Đây là mô hình ML do dự án xây dựng, không phải tái tạo mô hình của bài báo công bố dữ liệu [1].</p>
+<p>Trong giáo dục đại học, cùng một lượt tương tác với GenAI có thể phục vụ mục đích rất khác nhau: tìm ý tưởng, yêu cầu giải thích, kiểm tra một lập luận, lấy gợi ý viết hoặc hỏi lại sau khi đọc phản hồi. <strong>Mức độ sử dụng</strong> là số lượng hoặc thời gian tương tác; <strong>cách thức sử dụng</strong> liên quan tới mục đích và thứ tự hành động; <strong>dấu vết log</strong> chỉ là những sự kiện hệ thống ghi nhận; <strong>kết quả bài làm</strong> là sản phẩm được đánh giá riêng. Không thể suy trực tiếp một tầng sang tầng kế tiếp. Chẳng hạn, nhiều prompt có thể là sự tìm hiểu kỹ, nhưng cũng có thể phản ánh khó khăn ban đầu; một hành động <code>READ_FEEDBACK</code> không xác nhận người học đã hiểu hoặc áp dụng phản hồi. Cách phân biệt này phù hợp với cảnh báo về tính hợp lệ của suy luận từ trace data [3], [4].</p>
+<p>Bài báo FLoRA [1] cho thấy dữ liệu đa dạng đủ để đặt câu hỏi về chuỗi hành vi bên cạnh hội thoại. Những tổng quan về dự đoán kết quả học tập [5], [6] cho thấy kết quả phụ thuộc mạnh vào cách định nghĩa đầu ra và thời điểm có dữ liệu. Khoảng trống mà <strong>dự án này trực tiếp kiểm tra</strong> là giá trị dự đoán tăng thêm của nhóm quá trình, chuỗi và annotation trên chính 275 quan sát FLoRA, dưới một quy trình so sánh cùng folds. Đây là khoảng trống trong phạm vi thiết kế của dự án; báo cáo không khẳng định chưa có công trình nào trên thế giới từng xét hành vi tương tự.</p>
+<h2 id="12-phát-biểu-bài-toán">1.2. Phát biểu bài toán</h2>
+<p>Với sinh viên <img alt="i" class="inline-math" src="pdf_assets/math_00.png"/>, gọi <img alt="x_i" class="inline-math" src="pdf_assets/math_01.png"/> là các đặc trưng tổng hợp từ toàn bộ dấu vết nhiệm vụ và <img alt="y_i" class="inline-math" src="pdf_assets/math_02.png"/> là <code>proposal_score</code>. Bài toán hồi quy ước lượng <img alt="\hat y_i=f(x_i)" class="inline-math" src="pdf_assets/math_03.png"/>, đánh giá sai số trên các sinh viên thuộc outer test fold. Dữ liệu có 275 dòng, khóa <code>user_id</code>; biến đích có thang 0–15. <code>user_id</code> dùng để ghép và chia fold, không đưa vào mô hình. [Nguồn: <code>outputs/features_baseline.csv</code>, cột <code>user_id/proposal_score</code>; <code>outputs/audit_dataset_integrity.csv</code>, dòng Baseline; <code>notebooks/05_baseline_ml.ipynb</code>, ô mã 1, 5.]</p>
+<p>Đầu ra này là <strong>điểm của một bài đề xuất</strong>, không phải GPA, điểm cả học phần hoặc năng lực học tập lâu dài. Cụm từ “kết quả học tập” trong tên đề tài được thao tác hóa bằng một biến cụ thể như vậy. Mọi so sánh MAE trong báo cáo được đo bằng <strong>điểm trên thang 0–15</strong>, nên chênh lệch 0,01 điểm cần được đọc bên cạnh sai số tuyệt đối khoảng 1,5 điểm.</p>
+<p>Vì đặc trưng được tổng hợp từ <strong>toàn bộ nhiệm vụ</strong>, kết quả là dự đoán hồi cứu điểm sản phẩm đã hoàn thành. Không có mốc thời gian hoàn thành trong workbook proposal để khẳng định loại bỏ mọi sự kiện sau lúc nộp; do đó không gọi đây là dự đoán sớm. [Nguồn: <code>outputs/remediation_final_validation.md</code>, mục “Tái lập đầy đủ từ raw data”; <code>outputs/remediation_final_issue_register.csv</code>, RF-05.]</p>
+<h2 id="13-các-thách-thức">1.3. Các thách thức</h2>
+<p>Dữ liệu chỉ gồm 275 sinh viên, trong khi tập Improved có 128 predictor thô và 125 predictor sau loại hằng/trùng. Dấu vết thao tác là chỉ báo quan sát được, không trực tiếp đo mức hiểu bài. Các nhóm đặc trưng có thể tương quan; hoán vị từng cột có thể phân tán tầm quan trọng. Tám cấu hình ablation cùng được xem trước khi nêu E5 là tốt nhất, nên kết quả lựa chọn có nguy cơ thiên lệch. [Nguồn: <code>outputs/audit_feature_counts.csv</code>, dòng Improved; <code>notebooks/08_interpretation_robustness.ipynb</code>, mục 8.3, 8.35; <code>outputs/audit_claim_validation.csv</code>.]</p>
+<p>Vấn đề thứ nhất là <strong>độ tin cậy phép đo</strong>: log phản ánh thao tác trong phần mềm, còn chất lượng lý luận trong bản đề xuất và cách người học tiếp nhận phản hồi không quan sát trực tiếp. Vấn đề thứ hai là <strong>độ phức tạp mô hình so với mẫu</strong>: nhiều biến đếm và tỷ lệ cùng xuất phát từ một hành động, làm số chiều cao và thông tin lặp. Vấn đề thứ ba là <strong>đánh giá đúng thời gian</strong>: không có timestamp nộp bài đáng tin để cắt log thành giai đoạn “trước nộp”. Vấn đề cuối là <strong>sai lệch lựa chọn</strong>: một cấu hình được chọn sau khi xem cùng tập đánh giá có thể trông tốt hơn do dao động mẫu [7]. Những vấn đề này định hướng trực tiếp việc dùng Dummy, nested CV, ablation, bootstrap và audit ở các chương sau.</p>
+<h2 id="14-mục-tiêu-và-câu-hỏi-nghiên-cứu">1.4. Mục tiêu và câu hỏi nghiên cứu</h2>
+<p>Mục tiêu là mô tả dữ liệu, xây mốc dự đoán, kiểm tra việc thêm đặc trưng quá trình/chuỗi/chú thích, và đánh giá độ vững của chênh lệch sai số. Ba câu hỏi cụ thể:</p>
+<ol>
+<li>Các thuật toán học từ đặc trưng B có vượt mốc Dummy trong đánh giá nội bộ không?</li>
+<li>Khi giữ Ridge cố định, những tổ hợp B/P/S/A nào có MAE quan sát được thấp hơn E0?</li>
+<li>Các chênh lệch nhỏ và tín hiệu importance có vững đến mức nào, và có thể diễn giải đến đâu?</li>
+</ol>
+<h2 id="15-nội-dung-nghiên-cứu">1.5. Nội dung nghiên cứu</h2>
+<p>Dự án đã thực hiện kiểm tra dữ liệu (Phase 2), EDA (Phase 3), xây đặc trưng (Phase 4), baseline (Phase 5), so sánh biểu diễn (Phase 6), ablation (Phase 7), phân tích importance/robustness (Phase 8), audit (Phase 9), và remediation (Phase 10). [Nguồn: <code>notebooks/02_data_preparation.ipynb</code> đến <code>notebooks/10_audit_remediation.ipynb</code>; <code>outputs/audit_final_report.md</code>; <code>outputs/remediation_final_validation.md</code>.]</p>
+<h2 id="16-phạm-vi-nghiên-cứu">1.6. Phạm vi nghiên cứu</h2>
+<p>Kết luận giới hạn ở điểm bài đề xuất trên 275 người trong bộ FLoRA và các phép đánh giá chéo nội bộ. Không đo tác động nhân quả của GenAI, không đánh giá điểm học phần hay kết quả học tập dài hạn, không có nhóm ngoài FLoRA để kiểm tra khả năng chuyển giao. [Nguồn: <code>documents/paper/s41597-026-08054-w_reference.pdf</code>, tr. 2; <code>outputs/remediation_final_issue_register.csv</code>, RF-06.]</p>
+<h2 id="17-cấu-trúc-báo-cáo">1.7. Cấu trúc báo cáo</h2>
+<p>Chương 2 trình bày cơ sở về GenAI, dấu vết học tập, mô hình hồi quy và giới hạn suy luận để xác định vì sao các phép đo được chọn. Chương 3 mô tả chính xác các bước đã thực hiện trên dữ liệu, từ chuẩn bị bảng đến kiểm định kỹ thuật. Chương 4 đặt số liệu, hình vẽ và các kiểm tra độ vững cạnh nhau để trả lời ba câu hỏi nghiên cứu. Chương 5 tổng hợp đóng góp, điều chưa được chứng minh và các bước cần thiết nếu muốn chuyển từ mô tả hồi cứu sang kiểm định độc lập.</p>
+<h1 class="chapter" id="chương-2-cơ-sở-lý-thuyết-và-tổng-quan-nghiên-cứu">CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ TỔNG QUAN NGHIÊN CỨU</h1>
+<h2 id="21-generative-ai-trong-giáo-dục">2.1. Generative AI trong giáo dục</h2>
+<p>Trong bối cảnh FLoRA, GenAI được dùng qua chatbot tích hợp để hỗ trợ sinh viên phát triển đề xuất dự án khoa học dữ liệu. Bài báo mô tả bộ dữ liệu ghi lại hội thoại cùng các hoạt động đọc, ghi chú và viết; các quan sát này phù hợp để nghiên cứu cách người học sử dụng công cụ trong một nhiệm vụ giải quyết vấn đề thông tin [1]. Việc có điểm của sản phẩm cuối cho phép nghiên cứu mối liên hệ dự đoán giữa dấu vết và điểm, nhưng không tách riêng hiệu ứng của GenAI khỏi năng lực sẵn có hay bối cảnh nhiệm vụ.</p>
+<p>GenAI là hệ thống có thể tạo nội dung mới từ yêu cầu đầu vào; trong trường hợp này, giao diện hội thoại tạo phản hồi văn bản cho câu hỏi của người học. Một câu trả lời có thể hỗ trợ tìm hiểu khái niệm hoặc gợi ý cách tổ chức bài, nhưng chất lượng đầu ra của AI và cách người học kiểm tra nó là hai vấn đề tách biệt. Yan và cộng sự [2] mô tả cả tiềm năng hỗ trợ cá nhân hóa, phản hồi kịp thời lẫn thách thức về chất lượng, đánh giá và nhận thức học tập. Bài perspective đó cung cấp bối cảnh, <strong>không</strong> là bằng chứng rằng việc dùng GenAI đã cải thiện điểm của 275 sinh viên FLoRA.</p>
+<p>Trong bộ dữ liệu hiện tại, hội thoại được mã hóa theo nhóm ý định prompt và kiểu phản hồi; log hệ thống ghi những bước xảy ra quanh hội thoại. Vì thế các chỉ số số lượng như <code>total_prompts</code> chỉ trả lời “bao nhiêu”, còn tỷ lệ nhãn và chuyển tiếp hành động mới mô tả một phần “sử dụng như thế nào”. Cả hai vẫn là proxy: nội dung hay mức đúng sai của lời khuyên, quá trình suy nghĩ ngoài nền tảng, và mức độ người học thực sự áp dụng gợi ý không được định lượng đầy đủ bằng các cột hiện có. [Nguồn nội bộ: <code>outputs/feature_dictionary.csv</code>, các dòng <code>total_prompts</code>, <code>intent_*</code>, <code>response_*</code>; <code>notebooks/04_feature_engineering.ipynb</code>, mục 4.3.]</p>
+<h2 id="22-learning-analytics-và-hành-vi-học-tập">2.2. Learning analytics và hành vi học tập</h2>
+<p>Learning analytics dùng dấu vết số để mô tả hoạt động học. Trong dự án này, một prompt, lượt phản hồi, hành động đọc, viết, chuyển trang hoặc annotation được tổng hợp ở cấp sinh viên. Số lượng và tỷ lệ hành động phản ánh <strong>hoạt động được ghi log</strong>, không phải toàn bộ quá trình nhận thức. Cùng một mẫu thao tác có thể tương ứng với nhiều chiến lược khác nhau; vì vậy phần diễn giải chỉ nói về đặc trưng đo được. [Nguồn: <code>outputs/feature_dictionary.csv</code>, cột <code>feature_group/source_dataset/aggregation</code>; <code>notebooks/04_feature_engineering.ipynb</code>, mục 4.3–4.11.]</p>
+<p>Ở tầng dữ liệu, một <strong>event</strong> là một bản ghi gắn với người dùng, nhãn hành động và, khi có, dấu thời gian. Một <strong>trace</strong> là tập hợp sự kiện theo thứ tự của một người. Khi chuyển thành ma trận học máy, dự án gộp nhiều sự kiện thành một vector đặc trưng cho mỗi sinh viên. Phép gộp làm mô hình có đầu vào cố định nhưng đánh mất chi tiết về ngữ cảnh từng lần thao tác. Các cột sequence được đưa vào để giữ một phần thứ tự, song bigram/trigram cũng chỉ ghi mẫu chuyển tiếp đã định nghĩa, chưa phải mô hình đầy đủ của tự điều chỉnh học tập.</p>
+<p>Winne [3] nhấn mạnh tính hợp lệ của diễn giải trace phụ thuộc vào giả thuyết về sự kiện cần quan sát. Fan và cộng sự [4] đối chiếu trace với dữ liệu think-aloud để kiểm tra phép đo trong một nghiên cứu khác. Từ hai nguồn này, báo cáo rút ra <strong>nguyên tắc phương pháp</strong>, không áp dụng kết quả định lượng của họ cho FLoRA: nhãn <code>READING</code> là bằng chứng về thao tác được ghi, chưa đủ để gán trạng thái “hiểu”, “chú ý” hoặc “học hiệu quả”.</p>
+<h2 id="23-bài-toán-regression">2.3. Bài toán Regression</h2>
+<p>Biến đích liên tục trên thang 0–15, nên dự án dùng hồi quy có giám sát. Với ma trận <img alt="X\in\mathbb{R}^{275\times p}" class="inline-math" src="pdf_assets/math_04.png"/>, vector điểm <img alt="y\in\mathbb{R}^{275}" class="inline-math" src="pdf_assets/math_05.png"/> và mô hình <img alt="f" class="inline-math" src="pdf_assets/math_06.png"/>, thuật toán học tham số từ cặp <img alt="(X_{train},y_{train})" class="inline-math" src="pdf_assets/math_07.png"/>, sau đó tạo <img alt="\hat y=f(X_{test})" class="inline-math" src="pdf_assets/math_08.png"/> cho những người chưa góp vào lần fit đó. Nếu chỉ nhìn sai số trên train, mô hình có thể mô tả nhiễu của 275 quan sát; vì vậy dự án tách tập test theo outer fold. [Nguồn triển khai: <code>notebooks/05_baseline_ml.ipynb</code>, ô mã 5–7.]</p>
+<p>Với tập kiểm tra có <img alt="n" class="inline-math" src="pdf_assets/math_09.png"/> người, <img alt="MAE=\frac{1}{n}\sum_i|y_i-\hat y_i|" class="inline-math" src="pdf_assets/math_10.png"/>, <img alt="RMSE=\sqrt{\frac{1}{n}\sum_i(y_i-\hat y_i)^2}" class="inline-math" src="pdf_assets/math_11.png"/> và <img alt="R^2=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2}" class="inline-math" src="pdf_assets/math_12.png"/>. MAE có cùng đơn vị điểm; RMSE phạt sai số lớn mạnh hơn; R² âm trên test fold cho biết tổng bình phương sai số vượt mức dùng trung bình của điểm thật trên chính fold đó làm đối chiếu toán học. Nó không tự động cho biết chênh lệch MAE so với Dummy, bởi Dummy dùng trung bình <strong>train</strong> và MAE là hàm mất mát khác. Dự án báo <strong>trung bình metric từng fold</strong>; không tráo với metric tính một lần trên tất cả OOF. [Nguồn: <code>notebooks/05_baseline_ml.ipynb</code>, ô mã 8–9; <code>outputs/audit_metric_recalculation.csv</code>.]</p>
+<p>Thách thức của dữ liệu ít và nhiều cột là phương sai ước lượng lớn, đặc biệt khi các đặc trưng đếm, tỷ lệ và biến biến đổi log cùng biểu thị một hoạt động. Vấn đề này không được giải quyết chỉ bằng thêm thuật toán phức tạp. Thiết kế có Dummy, Ridge và so sánh cây giúp kiểm tra xem quan hệ có đủ tín hiệu để vượt một mốc rất đơn giản hay không.</p>
+<h2 id="24-các-mô-hình-machine-learning-sử-dụng">2.4. Các mô hình Machine Learning sử dụng</h2>
+<p>DummyRegressor dự đoán theo trung bình train fold, là mốc tham chiếu không học từ hành vi. Ridge là hồi quy tuyến tính có phạt L2, phù hợp làm mô hình cố định để so sánh tập đặc trưng. Random Forest và Gradient Boosting là hai thuật toán cây được chạy trong baseline và Phase 6. Việc chọn Ridge cho ablation giữ thuật toán không đổi để xem khác biệt giữa biểu diễn; nó không hàm ý Ridge tốt hơn Dummy trong baseline. [Nguồn: <code>notebooks/05_baseline_ml.ipynb</code>, ô mã 7, 10; <code>notebooks/07_ablation_study.ipynb</code>, mục 7.1, ô mã 13.]</p>
+<p><strong>DummyRegressor.</strong> Với <code>strategy="mean"</code>, mô hình trả về <img alt="\hat y=\bar y_{train}" class="inline-math" src="pdf_assets/math_13.png"/> cho mọi người trong test fold. Không cần predictor để thay đổi dự đoán theo sinh viên; vì vậy nếu mô hình phức tạp không vượt được nó, các đặc trưng hoặc phương pháp hiện tại chưa thể hiện lợi thế rõ. Trong code Phase 5, Dummy vẫn nằm trong pipeline có imputation để dùng giao diện đánh giá thống nhất, nhưng giá trị dự đoán chỉ phụ thuộc vào target train. [Nguồn nội bộ: <code>notebooks/05_baseline_ml.ipynb</code>, ô mã 7.]</p>
+<p><strong>Ridge Regression.</strong> Với đầu vào đã chuẩn hóa và hệ số <img alt="w" class="inline-math" src="pdf_assets/math_14.png"/>, Ridge tối thiểu hóa <img alt="\|y-Xw\|_2^2+\alpha\|w\|_2^2" class="inline-math" src="pdf_assets/math_15.png"/>; intercept được xử lý riêng. Khi <img alt="\alpha" class="inline-math" src="pdf_assets/math_16.png"/> tăng, hệ số bị co về gần 0 hơn, giúp hạn chế dao động trong các cột tương quan [8]. Dự án thử sáu giá trị alpha trong inner CV. Ridge có ưu điểm là cấu trúc tuyến tính dễ kiểm tra hệ số và tương đối gọn; giới hạn là quan hệ phi tuyến hoặc tương tác phức tạp phải được mã hóa từ trước. Khi xem hệ số, cần nhớ một đơn vị thay đổi là một độ lệch chuẩn của predictor sau <code>StandardScaler</code>, không phải một thao tác thô. [Nguồn nội bộ: <code>notebooks/05_baseline_ml.ipynb</code>, ô mã 7; <code>outputs/phase8_ridge_coefficients.csv</code>.]</p>
+<p><strong>Random Forest.</strong> Mỗi cây hồi quy phân tách dữ liệu theo predictor để giảm sai số dự đoán trong các lá. Forest kết hợp nhiều cây fit trên mẫu bootstrap và xét tập predictor ở từng phép tách; dự đoán là trung bình đầu ra các cây. Cấu trúc đó cho phép phi tuyến và tương tác mà không phải viết công thức thủ công, nhưng với 275 người và nhiều cột liên quan, cây có thể học các mẫu thiếu ổn định. Code dự án thử bốn cấu hình với 60 hoặc 100 cây, độ sâu, <code>min_samples_leaf</code> và <code>max_features</code> khác nhau trong inner CV; không phải tìm kiếm liên tục trên mọi giá trị. [Nguồn nội bộ: <code>notebooks/05_baseline_ml.ipynb</code>, ô mã 7; định nghĩa estimator: [8].]</p>
+<p><strong>Gradient Boosting.</strong> Thuật toán cộng tuần tự các cây yếu để sửa phần sai số còn lại của ensemble; mỗi bước có <code>learning_rate</code> quy định mức cập nhật. Dự án thử bốn cấu hình gồm số cây, tốc độ học, độ sâu, cỡ lá và <code>subsample</code>. Cơ chế này có thể nắm bắt quan hệ phi tuyến nhưng nhạy với giới hạn mẫu và tuning; vì vậy một kết quả trên train hoặc một fold thuận lợi không đủ để kết luận. Trong Phase 5–6, hiệu năng thực tế của nó được đánh giá cùng outer folds với các mô hình khác. [Nguồn nội bộ: <code>notebooks/05_baseline_ml.ipynb</code>, ô mã 7; <code>outputs/phase6_model_results.csv</code>.]</p>
+<h2 id="25-feature-engineering-và-sequence-analysis">2.5. Feature Engineering và Sequence Analysis</h2>
+<p>Nhóm B chứa số prompt, độ dài prompt, ý định và kiểu phản hồi, cùng thời lượng hội thoại; P chứa tần suất hành động hệ thống, tỷ lệ, thời lượng và khoảng cách thời gian; S gồm tóm tắt chuỗi và chuyển tiếp bigram/trigram; A gồm số annotation và chỉ báo có annotation. Ở cấu hình đầy đủ, số cột thô theo B/P/S/A là 48/39/39/2. Phase 4 loại biến đích và các trường sau nhiệm vụ khỏi tập predictor. [Nguồn: <code>outputs/audit_final_report.md</code>, mục “Data and features”; <code>outputs/phase7_feature_group_audit.csv</code>; <code>notebooks/04_feature_engineering.ipynb</code>, mục Leakage Audit.]</p>
+<p>Feature engineering chuyển một bảng sự kiện có số dòng biến đổi theo người thành các cột so sánh được. <strong>Đếm</strong> cho biết tần suất, song thường lệch mạnh vì vài sinh viên rất tích cực. <strong>Tỷ lệ</strong> như <code>write_count / total_system_actions</code> đặt một hành động trong tổng mức hoạt động, song thiếu ổn định khi mẫu số nhỏ; code dùng phép chia an toàn và imputation trong pipeline. <strong>Thời gian</strong> như <code>task_duration_minutes</code> mô tả khoảng từ sự kiện đầu đến cuối, gồm cả lúc ngừng hoạt động, nên không tương đương thời gian tập trung. <strong>Log1p</strong> nén thang đo các số đếm lớn; nó không tạo thông tin mới độc lập. [Nguồn nội bộ: <code>outputs/feature_dictionary.csv</code>, cột <code>formula/notes</code>; <code>notebooks/_build_phase4.py</code>, hàm <code>safe_div</code>.]</p>
+<p>Để biểu diễn thứ tự, Phase 4 sắp xếp sự kiện theo timestamp và nguồn row, ánh xạ nhãn gốc về nhóm hành động, rồi gộp các hành động cùng nhóm liên tiếp. Từ dãy đã gộp, bigram như <code>ask_chatbot → read_feedback</code> và trigram như <code>ask_chatbot → read_feedback → write</code> được đếm. Những chuyển tiếp ít gặp dễ có nhiều giá trị 0, tạo tính thưa; số đếm cũng không cho biết nội dung phản hồi có được dùng đúng hay không. Việc gộp giúp tránh để chuỗi thao tác giữ cùng trạng thái kéo dài chi phối số chuyển tiếp, nhưng đồng thời bỏ bớt thông tin về thời lượng từng trạng thái. [Nguồn: <code>outputs/feature_dictionary.csv</code>, các dòng <code>ask_to_feedback_count</code>, <code>ask_feedback_write_count</code>; <code>notebooks/04_feature_engineering.ipynb</code>, mục 4.7–4.9; <code>outputs/remediation_sequence_summary.json</code>.]</p>
+<h2 id="26-các-phương-pháp-đánh-giá-mô-hình">2.6. Các phương pháp đánh giá mô hình</h2>
+<p>Outer RepeatedKFold 5×5 cho 25 lần đánh giá trên phần giữ lại; mỗi sinh viên được dự đoán một lần trong mỗi repeat. Inner KFold 5 chọn siêu tham số bằng MAE trên dữ liệu train của outer fold. Các cặp E5−E0 hoặc E5−Dummy được so trên cùng phân công fold. Vì outer folds lặp chồng lấn, 25 chênh lệch không được xem là 25 mẫu độc lập để suy ra kiểm định t đơn giản. Bootstrap ở cấp sinh viên giữ toàn bộ năm sai số OOF của mỗi người, nhưng khoảng của E5 vẫn có điều kiện trên bước chọn E5 từ tám cấu hình. [Nguồn: <code>outputs/cv_fold_assignments.csv</code>; <code>notebooks/07_ablation_study.ipynb</code>, mục 7.10–7.11; <code>notebooks/08_interpretation_robustness.ipynb</code>, mục 8.18–8.26.]</p>
+<p>Trong <img alt="K" class="inline-math" src="pdf_assets/math_17.png"/>-fold CV, dữ liệu được chia <img alt="K" class="inline-math" src="pdf_assets/math_17.png"/> phần: fit trên <img alt="K-1" class="inline-math" src="pdf_assets/math_18.png"/> phần và kiểm tra ở phần còn lại, lặp <img alt="K" class="inline-math" src="pdf_assets/math_17.png"/> lượt. <code>RepeatedKFold(5,5)</code> tạo năm lần phân chia, mỗi lần gồm năm fold, giảm phụ thuộc vào một cách chia duy nhất nhưng vẫn dùng lại <strong>cùng 275 người</strong>. Với nested CV, vòng trong dùng train của vòng ngoài để chọn tham số; vòng ngoài giữ test không tham gia tuning. Thiết kế này giảm leakage từ chọn alpha, song không tự giải quyết việc chọn báo cáo E5 sau khi nhìn cả tám kết quả outer test [7], [8].</p>
+<p>Mỗi fold <img alt="k" class="inline-math" src="pdf_assets/math_19.png"/> có <img alt="MAE_k" class="inline-math" src="pdf_assets/math_20.png"/>; giá trị trình bày là <img alt="\overline{MAE}_{fold}=\frac{1}{25}\sum_{k=1}^{25}MAE_k" class="inline-math" src="pdf_assets/math_21.png"/>. Với các test fold bằng nhau trong cùng protocol, mean MAE gần/đúng về mặt trọng số với MAE gộp OOF, nhưng RMSE và R² nói chung <strong>không bằng</strong> metric gộp vì có căn bậc hai và mẫu số theo fold. <code>outputs/audit_metric_recalculation.csv</code> lưu cả hai cách và là nguồn kiểm tra nhầm lẫn này.</p>
+<p><strong>Data leakage</strong> xảy ra nếu thông tin thuộc test fold đi vào một bước học trước khi dự đoán fold đó. Imputation, lọc variance và scaling phải được fit trong train. Loại cột hằng/trùng trên toàn 275 người trong bản lịch sử là một cảnh báo về việc nhìn thấy phân bố predictor của test dù không dùng target. Phase 10 đã đưa phép lọc đó vào train và inner fold, đối chiếu toàn bộ E0–E7: không có thay đổi dự đoán vượt 1e-10 trong dữ liệu đã kiểm tra. Kết quả này giải quyết cảnh báo <strong>số học của Phase 7</strong>, không trở thành định lý rằng mọi tiền xử lý toàn tập đều an toàn. [Nguồn: <code>outputs/audit_final_report.md</code>; <code>outputs/remediation_final_validation.md</code>.]</p>
+<h2 id="27-giải-thích-mô-hình-và-đánh-giá-độ-vững">2.7. Giải thích mô hình và đánh giá độ vững</h2>
+<p><strong>Permutation importance</strong> đo mức tăng MAE khi xáo trộn một predictor trong outer test, giữ mô hình đã fit. Nếu predictor quan trọng cho dự đoán trong điều kiện các cột còn lại, sai số thường tăng. Tuy nhiên, với hai cột tương quan, xáo một cột có thể cho importance thấp vì mô hình còn cột kia; với nhóm cột, hoán vị cùng row index của cả nhóm có thể đo mức phụ thuộc tập thể nhưng tạo tổ hợp đặc trưng hiếm gặp [8]. Vì thế importance là thuộc tính của mô hình, tập test và phép hoán vị, không phải hiệu ứng can thiệp lên sinh viên.</p>
+<p><strong>Hệ số Ridge</strong> cho chiều liên hệ tuyến tính sau chuẩn hóa. Dấu của hệ số có thể ổn định qua 25 fits nhưng vẫn không xác nhận quan hệ nhân quả; sự tương quan giữa cột làm hệ số khó gán nghĩa độc lập. <strong>Phân tích lỗi cấp sinh viên</strong> ghép năm dự đoán held-out của cùng một người theo ID để không đếm người đó thành năm quan sát độc lập. <strong>Bootstrap cụm sinh viên</strong> lấy mẫu có hoàn lại 275 ID, giữ cả năm lỗi OOF mỗi ID, tạo phân bố của chênh lệch MAE. Khoảng percentile 95% được lấy ở phân vị 2,5% và 97,5% của 2.000 lần lấy mẫu; việc chứa 0 cho thấy dấu chênh lệch chưa bền trong phân tích có điều kiện này. [Nguồn triển khai: <code>notebooks/08_interpretation_robustness.ipynb</code>, mục 8.7–8.26; <code>outputs/phase8_analysis_config.json</code>.]</p>
+<h2 id="28-tổng-quan-nghiên-cứu-liên-quan">2.8. Tổng quan nghiên cứu liên quan</h2>
+<p>Li và cộng sự [1] công bố bộ dữ liệu FLoRA với 275 sinh viên, gồm hội thoại GenAI, log viết/tương tác, bài đề xuất có điểm do người đánh giá và khảo sát. Công trình [1] là <strong>bài báo dữ liệu</strong>; kết quả MAE, RMSE và ablation trong báo cáo này do repository nghiên cứu hiện tại tạo ra. Phạm vi người học, nhiệm vụ và nền tảng của bộ dữ liệu khiến kết luận chỉ mang tính nội bộ; không suy rộng sang mọi môn học hoặc mọi cách sử dụng GenAI.</p>
+<p><strong>Bảng 2.1. Các công trình được xác minh và quan hệ với đề tài.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Công trình</th>
+<th>Dữ liệu và phương pháp</th>
+<th>Mục tiêu, kết quả chính được tác giả báo cáo</th>
+<th>Liên hệ với đề tài</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Li <em>et al.</em> (2026) [1]</td>
+<td>275 sinh viên FLoRA; công bố bộ dữ liệu đa phương thức</td>
+<td>Cung cấp hội thoại, trace, bài đề xuất và điểm, khảo sát; không công bố kết quả ablation E0–E7 của dự án này</td>
+<td>Nguồn dữ liệu thực nghiệm.</td>
+</tr>
+<tr>
+<td>Yan <em>et al.</em> (2024) [2]</td>
+<td>Bài perspective, tổng hợp khoa học học tập và GenAI</td>
+<td>Phân tích cơ hội hỗ trợ và thách thức khi đánh giá việc học với GenAI</td>
+<td>Khung bối cảnh; không là bằng chứng hiệu quả FLoRA.</td>
+</tr>
+<tr>
+<td>Winne (2020) [3]</td>
+<td>Bài lý thuyết về trace data trong learning analytics</td>
+<td>Nhấn mạnh tính hợp lệ của suy luận từ dấu vết</td>
+<td>Giới hạn diễn giải event log.</td>
+</tr>
+<tr>
+<td>Fan <em>et al.</em> (2022) [4]</td>
+<td>Nghiên cứu 44 người học, đối chiếu trace với think-aloud</td>
+<td>Đề xuất cách đánh giá tính hợp lệ của phép đo quá trình tự điều chỉnh</td>
+<td>Minh họa nhu cầu kiểm chứng proxy; không so sánh trực tiếp với dự án.</td>
+</tr>
+<tr>
+<td>Namoun và Alshanqiti (2021) [5]</td>
+<td>Tổng quan hệ thống 62 bài về dự đoán kết quả học tập</td>
+<td>Mô tả nhiều định nghĩa đầu ra và thuật toán được sử dụng</td>
+<td>Nhắc phải định nghĩa chính xác <code>proposal_score</code>.</td>
+</tr>
+<tr>
+<td>López-Zambrano <em>et al.</em> (2021) [6]</td>
+<td>Tổng quan hệ thống về dự đoán sớm</td>
+<td>Thời điểm có dữ liệu quyết định ý nghĩa “early prediction”</td>
+<td>Làm rõ vì sao dự án hiện chỉ dự đoán hồi cứu.</td>
+</tr>
+<tr>
+<td>Cawley và Talbot (2010) [7]</td>
+<td>Phân tích phương pháp chọn mô hình và đánh giá</td>
+<td>Chỉ ra nguy cơ quá khớp tiêu chí chọn và selection bias</td>
+<td>Cơ sở thận trọng khi diễn giải E5.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nguồn bảng:</em> các công trình gốc và metadata xác minh trong <code>reports/reference_verification.md</code>. Bảng chỉ tóm lược câu hỏi, thiết kế và kết luận của từng tác giả; không coi các kết quả ngoài FLoRA là kết quả dự án đã tái tạo.</p>
+<h3 id="khoảng-trống-nghiên-cứu-và-hướng-tiếp-cận-của-đề-tài">Khoảng trống nghiên cứu và hướng tiếp cận của đề tài</h3>
+<p>Các nguồn trên cho thấy dự đoán điểm học tập là một lĩnh vực rộng, còn FLoRA cung cấp một trường hợp có log chi tiết về GenAI và quá trình làm bài. Trong phạm vi dự án, chưa rõ liệu bổ sung P, S và A vào B có giúp dự đoán <code>proposal_score</code> tốt hơn một mốc trung bình và tốt hơn B riêng lẻ trên cùng 275 người. Hướng tiếp cận là dựng bảng cấp sinh viên, giữ protocol đánh giá nhất quán, tách câu hỏi “thuật toán nào” khỏi câu hỏi “nhóm đặc trưng nào”, rồi kiểm tra mức bất định và các tuyên bố có thể đưa ra. Đây là câu hỏi <strong>dự đoán nội bộ</strong>, không là giả thuyết nhân quả về tác dụng của GenAI.</p>
+<h1 class="chapter" id="chương-3-phương-pháp-nghiên-cứu">CHƯƠNG 3. PHƯƠNG PHÁP NGHIÊN CỨU</h1>
+<h2 id="31-tổng-quan-pipeline-nghiên-cứu">3.1. Tổng quan pipeline nghiên cứu</h2>
+<div class="flow"><span>Raw FLoRA</span><b>→</b><span>Chuẩn bị dữ liệu &amp; EDA</span><b>→</b><span>B/P/S/A</span><b>→</b><span>Baseline &amp; Improved</span><b>→</b><span>Ablation E0–E7</span><b>→</b><span>Interpretation &amp; Robustness</span><b>→</b><span>Audit &amp; Remediation</span></div>
+<p><strong>Hình 3.1.</strong> Pipeline nghiên cứu. Nguồn: tổng hợp từ <code>notebooks/02_data_preparation.ipynb</code> đến <code>10_audit_remediation.ipynb</code>; sơ đồ mô tả luồng đã thực hiện, không biểu thị một lần Run All từ raw đã được xác minh.</p>
+<h2 id="32-mô-tả-dữ-liệu-flora">3.2. Mô tả dữ liệu FLoRA</h2>
+<p><strong>Bảng 3.1. Nguồn dữ liệu và vai trò.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nguồn</th>
+<th>Vai trò trong nghiên cứu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5.1_dialogue data.xlsx</code></td>
+<td>Hội thoại/prompt và phản hồi cho B.</td>
+</tr>
+<tr>
+<td><code>5.2_system_interaction_trace_data_1.xlsx</code>, <code>_2.xlsx</code></td>
+<td>Nguồn dấu vết hành động, thời gian và chuỗi cho P/S.</td>
+</tr>
+<tr>
+<td><code>5.3_writing_log.xlsx</code></td>
+<td>Nguồn raw được kiểm kê và kiểm tra ID/thời gian; không xuất hiện như nguồn predictor trong <code>feature_dictionary.csv</code> hiện tại.</td>
+</tr>
+<tr>
+<td><code>5.4_proposal_and_score.xlsx</code></td>
+<td>Điểm <code>proposal_score</code> làm biến đích.</td>
+</tr>
+<tr>
+<td><code>5.5_pre-task_biographic_survey.xlsx</code>, <code>5.6_pre-prio_knowledge_survey.xlsx</code></td>
+<td>Biến kiểm soát trước nhiệm vụ trong Phase 6.</td>
+</tr>
+<tr>
+<td><code>5.8_annotation_log_cleaned.xlsx</code></td>
+<td>Đặc trưng A.</td>
+</tr>
+<tr>
+<td><code>5.7_post-experience_using_platform_survey.xlsx</code></td>
+<td>Có trong raw nhưng không dùng làm predictor vì thu sau nhiệm vụ.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nguồn bảng:</em> <code>data/raw/</code>; <code>outputs/feature_dictionary.csv</code>, cột <code>source_dataset</code>; <code>notebooks/02_data_preparation.ipynb</code>, mục 3–6; <code>notebooks/04_feature_engineering.ipynb</code>, mục Leakage Audit. Tên workbook viết rút gọn; đường dẫn đầy đủ dưới <code>data/raw/</code>.</p>
+<p>Phase 4 ghép dữ liệu theo <code>user_id</code>, tạo một dòng/sinh viên và lưu <code>outputs/features_baseline.csv</code>, <code>features_improved.csv</code>, <code>features_controls.csv</code>. Hai bảng hành vi có cùng 275 ID và điểm; Phase 9 kiểm tra không thiếu target, không có ID trùng. Trong Baseline có 48 predictor thô và 47 sau bỏ trùng; Improved có 128 thô, 2 hằng, 1 trùng, còn 125. Bảng controls có 6 predictor và không chứa target. [Nguồn: <code>outputs/audit_dataset_integrity.csv</code>; <code>outputs/audit_feature_counts.csv</code>.]</p>
+<p>Việc dùng <code>user_id</code> làm khóa liên kết khác với việc xem ID là thuộc tính giải thích điểm. Code Phase 5 loại ID khỏi <img alt="X" class="inline-math" src="pdf_assets/math_22.png"/>; cùng một người chỉ xuất hiện một lần trong bảng tổng hợp. Raw workbooks chứa nhiều hàng trên mỗi người, nên số event hàng triệu không phải số quan sát độc lập của bài toán hồi quy. Bảng kết quả đánh giá dựa trên 275 đơn vị sinh viên, không dựa trên 7,5 triệu event như 7,5 triệu mẫu. [Nguồn: <code>outputs/audit_dataset_integrity.csv</code>, <code>n_rows/unique_user_id</code>; <code>outputs/remediation_sequence_summary.json</code>, <code>total_trace_rows</code>; <code>notebooks/05_baseline_ml.ipynb</code>, ô mã 1.]</p>
+<h2 id="33-data-preparation">3.3. Data Preparation</h2>
+<p>Phase 2 đọc các workbook gốc, đối chiếu roster 275 <code>user_id</code>, kiểm tra cột bắt buộc, giá trị thiếu, trùng ID ở bảng điểm và khảo sát, đồng thời xem định dạng thời gian. Với hai file system trace rất lớn, notebook dùng <code>openpyxl</code> chế độ <code>read_only</code> để duyệt từng hàng thay vì nạp toàn bộ workbook một lần; kiểm tra dấu vân tay hàng trùng dùng SQLite tạm. Phase 2 là bước kiểm kê, chưa tạo đặc trưng hoặc huấn luyện mô hình. [Nguồn: <code>notebooks/02_data_preparation.ipynb</code>, mục 3–7; <code>outputs/audit_notebook_execution.csv</code>, dòng Phase 2.]</p>
+<p>Ở Phase 4, bảng hội thoại được gộp theo người để tạo số lượt, độ dài và nhãn; trace được gộp thành đếm và thứ tự hành động; annotation được đếm theo người; điểm proposal liên kết theo cùng khóa. Khảo sát trước nhiệm vụ chỉ đi vào các cấu hình controls ở Phase 6; khảo sát sau nhiệm vụ không vào predictor. Các bước cụ thể khác nhau theo nguồn, nên không xem “xử lý trùng” là xóa toàn bộ hàng log lặp: nhiều sự kiện cùng nhãn hoặc timestamp có thể là sự kiện thật. [Nguồn: <code>notebooks/04_feature_engineering.ipynb</code>, mục 4.1–4.17; <code>outputs/feature_dictionary.csv</code>, cột <code>source_dataset/aggregation</code>.]</p>
+<p>Phase 10 quét lại 7.542.124 hàng trace từ hai workbook, đối chiếu các phép đếm Process, Dialogue, Annotation và target với bảng lưu; các kiểm tra đó ghi 0 sai lệch. Phát lại thứ tự sự kiện dùng timestamp mili giây và thứ tự hàng nguồn để phân định 339.231 cặp sự kiện liền kề cùng timestamp; 11.275 ô đặc trưng Sequence đã kiểm tra khớp. Đó là <strong>kiểm tra provenance của phép tổng hợp</strong>, không chứng minh ID thuộc đúng cá nhân ngoài hệ thống ghi log hoặc mọi sự kiện đều xảy ra trước nộp bài. [Nguồn: <code>outputs/remediation_raw_summary.json</code>, các trường <code>trace_rows/*_mismatches</code>; <code>outputs/remediation_sequence_summary.json</code>, <code>equal_timestamp_adjacent_pairs/n_feature_cells_checked/n_mismatches</code>; <code>outputs/remediation_final_validation.md</code>.]</p>
+<p><strong>Bảng 3.4. Quy mô và phạm vi kiểm tra nguồn raw.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th style="text-align:right">Số hàng đã kiểm tra</th>
+<th>Phạm vi đối chiếu với artifact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hai workbook system trace</td>
+<td style="text-align:right">7.542.124</td>
+<td>ID trong roster, timestamp, nhóm hành động, count/ratio P và sequence.</td>
+</tr>
+<tr>
+<td>Workbook dialogue</td>
+<td style="text-align:right">3.542</td>
+<td>Đếm số lượt hội thoại theo sinh viên.</td>
+</tr>
+<tr>
+<td>Workbook annotation</td>
+<td style="text-align:right">2.124</td>
+<td>Đếm annotation theo sinh viên.</td>
+</tr>
+<tr>
+<td>Workbook proposal/score</td>
+<td style="text-align:right">275</td>
+<td>Ghép target <code>proposal_score</code> theo ID.</td>
+</tr>
+<tr>
+<td>Workbook writing log</td>
+<td style="text-align:right">496.733</td>
+<td>Quét ID và timestamp; không dùng làm nguồn feature trong dictionary hiện tại.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nguồn bảng:</em> <code>outputs/remediation_raw_provenance_checks.csv</code>, cột <code>check/status/observed</code>; <code>outputs/feature_dictionary.csv</code>, cột <code>source_dataset</code>; <code>outputs/remediation_raw_summary.json</code>, <code>writing_rows</code>. Các hàng ở đây là bản ghi nguồn, không là số mẫu ML. Bảng cũng làm rõ phạm vi: kiểm tra writing log không có nghĩa đã đưa writing log vào predictor.</p>
+<p>Về chất lượng bảng sau ghép, <code>outputs/audit_dataset_integrity.csv</code> xác nhận cả Baseline và Improved đều có 275 ID duy nhất, không thiếu <code>user_id</code> hoặc target, không có ô predictor thiếu hay giá trị vô cực trong hai bảng hành vi. Bảng Controls cũng có 275 ID nhưng còn 270 ô predictor thiếu; các ô này được xử lý <strong>bên trong train fold</strong> ở Phase 6 bằng median hoặc mode theo loại biến, không được điền thiếu một lần trên toàn tập trước CV. Việc nêu con số thiếu riêng cho Controls quan trọng vì bốn biểu diễn Phase 6 không có cùng nhu cầu preprocessing. [Nguồn: <code>outputs/audit_dataset_integrity.csv</code>, các dòng Baseline/Improved/Controls; <code>notebooks/06_improved_ml_comparison.ipynb</code>, ô mã 6.]</p>
+<h2 id="34-exploratory-data-analysis">3.4. Exploratory Data Analysis</h2>
+<p>Phase 3 quan sát phân bố điểm, hội thoại, hành vi hệ thống và khảo sát trước nhiệm vụ; chưa fit mô hình. Điểm có trung bình 11,812, trung vị 12,0, độ lệch chuẩn 1,991, khoảng 0–15; các điểm thấp như 0, 3,5, 5,0 vẫn được giữ. Phân tích nhóm điểm và tương quan trong notebook mang tính mô tả. [Nguồn: <code>notebooks/03_eda_FIXED.ipynb</code>, mục 3.1–3.5; <code>notebooks/05_baseline_ml.ipynb</code>, ô Markdown 20; <code>outputs/audit_dataset_integrity.csv</code>, <code>target_min/target_max</code>.]</p>
+<p>EDA có ba mục đích thực tế. Thứ nhất, xem phân bố điểm để nhận ra các điểm thấp hiếm và nguy cơ dự đoán co về trung bình. Thứ hai, đếm prompt/ý định và loại hành động nhằm xác định nhóm feature có dữ liệu thực để xây. Thứ ba, quan sát tương quan đơn biến để phát hiện dấu hiệu cần kiểm tra, <strong>không</strong> dùng tương quan quan sát để kết luận tác động của AI. Biểu đồ phân bố điểm, nhãn hội thoại, log và ma trận tương quan trong Chương 4 là ảnh đã lưu trong output của <code>notebooks/03_eda_FIXED.ipynb</code>, không phải đồ thị dựng từ dữ liệu ước lượng. [Nguồn: notebook Phase 3, các ô 3, 5, 8, 13; script xuất ảnh <code>reports/make_report_figures.py</code>.]</p>
+<h2 id="35-feature-engineering">3.5. Feature Engineering</h2>
+<p>Đặc trưng B tổng hợp số lượt, độ dài và nhãn hội thoại; không dùng trực tiếp nội dung ngữ nghĩa của toàn bộ văn bản làm predictor. P tổng hợp hành động đọc, viết, hỏi và các tỷ lệ/thời lượng; S mã hóa sự chuyển tiếp giữa các hành động và một số tóm tắt chuỗi; A tổng hợp annotation. Các phép đếm, tỷ lệ và log1p được định nghĩa trong <code>outputs/feature_dictionary.csv</code> thay vì suy diễn từ tên cột. Phase 4 loại cột rubric, văn bản bài làm, survey sau trải nghiệm và ID khỏi predictor. [Nguồn: <code>notebooks/04_feature_engineering.ipynb</code>, mục 4.3–4.17; <code>outputs/feature_dictionary.csv</code>.]</p>
+<p><strong>Bảng 3.2. Nhóm đặc trưng và phép tính đại diện.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th style="text-align:right">Số cột thô</th>
+<th>Cột đại diện và cách tính đã lưu</th>
+<th>Ý nghĩa và giới hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B — Dialogue</td>
+<td style="text-align:right">48</td>
+<td><code>total_prompts = count(events)</code>; <code>avg_prompt_length_words = mean(prompt_words)</code>; <code>intent_task_clarification_ratio = intent_task_clarification_count / total_prompts</code></td>
+<td>Lượng và loại hội thoại; không đo chất lượng suy nghĩ.</td>
+</tr>
+<tr>
+<td>P — Process</td>
+<td style="text-align:right">39</td>
+<td><code>total_system_actions = count(all events)</code>; <code>ask_chatbot_ratio = ask_chatbot_count / total_system_actions</code>; <code>task_duration_minutes = (last−first timestamp)/60000</code>; <code>avg_event_gap_seconds = mean(adjacent gaps)/1000</code></td>
+<td>Mức/nhịp thao tác; duration gồm cả thời gian ngừng.</td>
+</tr>
+<tr>
+<td>S — Sequence</td>
+<td style="text-align:right">39</td>
+<td><code>collapsed_sequence_events = count(consecutive distinct mapped actions)</code>; <code>ask_to_feedback_count = count(collapsed ask→feedback)</code>; <code>ask_feedback_write_count = count(collapsed ask→feedback→write)</code></td>
+<td>Giữ một phần thứ tự; chuyển tiếp hiếm có thể rất thưa.</td>
+</tr>
+<tr>
+<td>A — Annotation</td>
+<td style="text-align:right">2</td>
+<td><code>annotation_count = count(annotation rows)</code>; <code>used_annotation = 1</code> nếu count &gt; 0</td>
+<td>Dấu vết chú thích; không đo nội dung/chất lượng ghi chú.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nguồn bảng:</em> <code>outputs/audit_final_report.md</code>, <code>group counts</code>; <code>outputs/feature_dictionary.csv</code>, các hàng mang đúng tên cột và cột <code>formula/notes</code>; <code>outputs/phase7_feature_group_audit.csv</code>, E7 <code>n_raw_features=128</code>. Mỗi giá trị cột là tổng hợp cấp sinh viên; công thức chia 0 được code xử lý an toàn (<code>notebooks/_build_phase4.py</code>, hàm <code>safe_div</code>).</p>
+<h3 id="351-hội-thoại-và-mục-đích-sử-dụng-b">3.5.1. Hội thoại và mục đích sử dụng (B)</h3>
+<p>Các cột B bao phủ số lượt, độ dài prompt theo từ/ký tự, số lượt theo nhãn ý định, tỷ lệ nhãn, kiểu phản hồi và khoảng thời gian giữa các prompt. Ví dụ, <code>response_answer_suggestion_ratio</code> là số phản hồi nhãn Answer-Suggestion chia cho tổng prompt theo dictionary. Nhóm B là biểu diễn tối thiểu có ý nghĩa đối với câu hỏi “liệu dấu vết tương tác GenAI tự nó có dự đoán điểm không?”. Nó không đọc trực tiếp nội dung ngữ nghĩa của từng câu trả lời để đánh giá độ đúng. Trong E0, 48 cột thô còn 47 vì <code>total_chatbot_responses</code> trùng chính xác <code>total_prompts</code>; không có lý do để coi hai cột đó là hai nguồn thông tin độc lập. [Nguồn: <code>outputs/feature_dictionary.csv</code>; <code>notebooks/05_baseline_ml.ipynb</code>, ô Markdown 20.]</p>
+<h3 id="352-quá-trình-thao-tác-p">3.5.2. Quá trình thao tác (P)</h3>
+<p>Nhóm P bổ sung các nhãn <code>ASK_CHATBOT</code>, <code>READ_FEEDBACK</code>, <code>READING</code>, <code>REREADING</code>, <code>WRITE</code>, <code>PASTE</code>, <code>NAVIGATION</code> và các hành động khác sau ánh xạ từ nhãn raw. Mỗi hành động có thể có số lần và tỷ lệ trong <code>total_system_actions</code>; các ratio chéo như <code>paste_per_write</code> đo số lần paste trên số lần write theo công thức dictionary. <code>log1p_navigation_count</code> nén độ lệch của số thao tác chuyển trang; <code>task_duration_minutes</code> là chênh lệch thời điểm cuối và đầu, không phải thời gian làm việc liên tục. P kiểm tra giả thuyết biểu diễn rằng quá trình quanh chatbot có thông tin ngoài số prompt; nó không cho biết vì sao sinh viên đọc hoặc viết nhiều. [Nguồn: <code>outputs/feature_dictionary.csv</code>, các hàng <code>navigation_count</code>, <code>paste_per_write</code>, <code>task_duration_minutes</code>; <code>notebooks/04_feature_engineering.ipynb</code>, mục 4.3–4.6.]</p>
+<p>Dictionary không có cột thời gian lưu lại trên một trang hay một tài liệu được xác minh như <strong>dwell time</strong>; <code>task_duration_minutes</code> và <code>avg_event_gap_seconds</code> chỉ là khoảng quan sát giữa timestamp. Vì vậy báo cáo không đổi tên chúng thành thời gian tập trung đọc hoặc viết. [Nguồn: <code>outputs/feature_dictionary.csv</code>, các dòng <code>task_duration_minutes/avg_event_gap_seconds</code> và cột <code>notes</code>.]</p>
+<h3 id="353-chuỗi-hành-động-s">3.5.3. Chuỗi hành động (S)</h3>
+<p>S dùng thứ tự timestamp để tạo đặc trưng tóm tắt (số sự kiện thô/gộp, tỷ lệ giảm khi gộp) và số bigram/trigram. Ví dụ, dãy thô <code>ask, ask, feedback, write</code> được gộp thành <code>ask, feedback, write</code>, làm <code>ask_to_feedback_count</code> và <code>ask_feedback_write_count</code> tăng một. Đây là ví dụ giải thích <strong>quy tắc tính</strong>, không phải một dòng dữ liệu được khẳng định đã quan sát. Phase 7 còn kiểm tra độ nhạy khi chỉ dùng các transition features: <code>B+S_transition</code> có MAE 1,5277, cao hơn B 1,5229; điều này không hỗ trợ kết luận chỉ thêm chuyển tiếp sẽ giúp dự đoán trong cấu hình đã thử. [Nguồn: <code>outputs/feature_dictionary.csv</code>; <code>outputs/phase7_sequence_sensitivity.csv</code>, <code>configuration/mean_MAE</code>; <code>notebooks/07_ablation_study.ipynb</code>, mục 7.12.]</p>
+<p>Không phải mọi chuyển tiếp đều phổ biến như <code>ask→feedback</code>. Trong <code>outputs/feature_quality_report.csv</code> (dòng <code>dataset=improved</code>), <code>reading_ask_feedback_count</code> bằng 0 ở 66,91% sinh viên. Hai cột <code>ask_feedback_paste_count</code> và <code>ask_feedback_paste_ratio</code> bằng 0 ở toàn bộ 275 người nên bị nhận diện là cột hằng và loại khỏi tập E7. Sự thưa và hằng này cho thấy việc xây nhiều transition có thể tăng số chiều mà không tăng lượng thông tin hữu dụng; nó là lý do phải kiểm tra chất lượng từng cột trước khi diễn giải một nhóm S chung. Ngược lại, <code>ask_to_feedback_count</code> không thưa theo cùng báo cáo. Do đó, không nên gọi toàn bộ S là “dữ liệu thưa” theo một nghĩa đồng nhất. [Nguồn: <code>outputs/feature_quality_report.csv</code>, các cột <code>feature_name/zero_pct/constant_flag/sparse_flag</code>; <code>outputs/audit_feature_counts.csv</code>, dòng Improved.]</p>
+<h3 id="354-chú-thích-a">3.5.4. Chú thích (A)</h3>
+<p>Hai cột A được rút từ annotation log: số hàng chú thích và chỉ báo có ít nhất một chú thích. A cung cấp thông tin về sự hiện diện của thao tác ghi dấu, không đánh giá tính sâu sắc của chú thích. Vì có rất ít cột, E3 và E5 giúp xem A có thay đổi sai số khi đi cùng B hoặc B+P; chúng không cô lập tác dụng nhân quả của việc chú thích. [Nguồn: <code>outputs/feature_dictionary.csv</code>, các hàng <code>annotation_count</code>, <code>used_annotation</code>; <code>outputs/phase7_feature_group_audit.csv</code>, E3/E5.]</p>
+<p><code>annotation_count</code> bằng 0 ở 46,55% người trong bảng Improved, theo <code>outputs/feature_quality_report.csv</code>. Điều đó khiến biến chỉ báo <code>used_annotation</code> có ý nghĩa mô tả “có/không” bên cạnh số lượng, nhưng cả hai cùng bắt nguồn từ một hành động và có thể trùng lặp thông tin. Một permutation importance dương của <code>annotation_count</code> trong E5 không thể được diễn giải là “nên chú thích để tăng điểm”, bởi nghiên cứu không phân ngẫu nhiên người học vào nhóm chú thích và không đánh giá chất lượng ghi chú. [Nguồn: <code>outputs/feature_quality_report.csv</code>, dòng <code>annotation_count</code>; <code>outputs/phase8_permutation_summary.csv</code>, E5.]</p>
+<h2 id="36-tiền-xử-lý-cho-machine-learning">3.6. Tiền xử lý cho Machine Learning</h2>
+<p>Tạo các cột hành vi từ quy tắc xác định trước là một bước tổng hợp dữ liệu; các bước <strong>học thống kê từ phân bố <img alt="X" class="inline-math" src="pdf_assets/math_22.png"/></strong> phải nằm trong train fold. Pipeline Ridge không có controls gồm <code>SimpleImputer(strategy="median")</code>, <code>VarianceThreshold</code>, <code>StandardScaler</code>, rồi <code>Ridge</code>. Forest/Boosting dùng imputer và variance filter nhưng không scaling; Dummy dùng imputer và trung bình target train. Với controls, Phase 6 dùng <code>ColumnTransformer</code>: median cho numeric, mode rồi one-hot cho categorical, <code>handle_unknown="ignore"</code>. [Nguồn: <code>notebooks/05_baseline_ml.ipynb</code>, ô mã 7; <code>notebooks/06_improved_ml_comparison.ipynb</code>, ô mã 6.]</p>
+<p>Bản Phase 6–8 lịch sử loại cột hằng/trùng theo toàn bộ <img alt="X" class="inline-math" src="pdf_assets/math_22.png"/> trước outer CV, dù không nhìn <img alt="y" class="inline-math" src="pdf_assets/math_23.png"/>. Audit Phase 9 đánh dấu đây là cảnh báo vì quyết định giữ cột có thể dùng phân bố của test fold. Phase 10 đưa <code>TrainOnlyFeatureFilter</code> vào pipeline và trong <code>GridSearchCV</code>, để inner/outer fit chỉ thấy train của bước tương ứng. Kết quả số học E0–E7 không đổi trong lần kiểm tra này, nhưng báo cáo vẫn ghi rõ cách kiểm định thay vì xóa dấu vết của cảnh báo lịch sử. [Nguồn: <code>outputs/audit_final_report.md</code>; <code>notebooks/remediation_fold_safe.py</code>, lớp <code>TrainOnlyFeatureFilter</code>; <code>outputs/remediation_final_validation.md</code>.]</p>
+<h2 id="37-baseline-machine-learning">3.7. Baseline Machine Learning</h2>
+<p>Phase 5 fit Dummy, Ridge, Random Forest và Gradient Boosting trên B, dùng cùng phân công outer folds; các bước xử lý phụ thuộc dữ liệu train nằm trong pipeline. Kết quả báo trung bình và độ lệch chuẩn fold, với MAE làm chỉ tiêu chính. Dummy được trình bày riêng là mốc đơn giản, dù nó đạt MAE thấp hơn các mô hình học từ B. [Nguồn: <code>notebooks/05_baseline_ml.ipynb</code>, ô mã 5, 7–10; <code>outputs/baseline_model_results.csv</code>.]</p>
+<p>Việc chọn ba mô hình học không dựa trên khẳng định một thuật toán chắc chắn tốt nhất. Ridge cung cấp đối chứng tuyến tính có regularization, hai ensemble cây cho phép quan hệ phi tuyến. Mỗi thuật toán được fit độc lập trên cùng 25 outer splits; inner grid cố định trước khi xem outer test. <code>baseline_fold_metrics.csv</code>, <code>baseline_oof_predictions.csv</code> và <code>baseline_best_params.csv</code> lưu metric theo fold, từng dự đoán held-out và tham số được chọn, cho phép audit phép tổng hợp ở Chương 4.</p>
+<h2 id="38-improved-machine-learning">3.8. Improved Machine Learning</h2>
+<p>Phase 6 đối chiếu Baseline, Baseline+Controls, Improved và Improved+Controls với bốn thuật toán trên cùng outer assignments. Bổ sung controls là so sánh riêng, không là thành phần của ablation B/P/S/A. Các kết quả Improved cho Ridge chỉ gợi ý cải thiện rất nhỏ; không suy ra đóng góp nhân quả của bất kỳ nhóm hành vi nào. [Nguồn: <code>outputs/phase6_model_results.csv</code>; <code>notebooks/06_improved_ml_comparison.ipynb</code>, mục 6.1, 6.9–6.11.]</p>
+<p>Controls gồm sáu biến từ khảo sát trước nhiệm vụ, ví dụ trình độ, chuyên ngành, kinh nghiệm và mức quen thuộc GenAI (<code>outputs/features_controls.csv</code>). Mục đích là xem thêm bối cảnh trước nhiệm vụ có thay đổi dự đoán khi giữ thuật toán cố định; chúng không dùng để “điều chỉnh nhân quả” vì thiết kế quan sát và thông tin nền chưa đủ cho một mô hình tác động. Phase 6 tái dùng assignment của Phase 5 và đối chiếu hàng Baseline để bảo đảm sự khác biệt do bộ biểu diễn chứ không do chia dữ liệu mới. [Nguồn: <code>outputs/features_controls.csv</code>, các cột; <code>outputs/phase6_baseline_reproduction_check.csv</code>; <code>notebooks/06_improved_ml_comparison.ipynb</code>, mục 6.1–6.14.]</p>
+<h2 id="39-ablation-study">3.9. Ablation Study</h2>
+<p><strong>Bảng 3.3. Tám cấu hình Ridge và số predictor sau lọc.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Nhóm</th>
+<th style="text-align:right">Predictor thô</th>
+<th style="text-align:right">Predictor dùng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E0</td>
+<td>B</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">47</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>B+P</td>
+<td style="text-align:right">87</td>
+<td style="text-align:right">86</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>B+S</td>
+<td style="text-align:right">87</td>
+<td style="text-align:right">84</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>B+A</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">49</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>B+P+S</td>
+<td style="text-align:right">126</td>
+<td style="text-align:right">123</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>B+P+A</td>
+<td style="text-align:right">89</td>
+<td style="text-align:right">88</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>B+S+A</td>
+<td style="text-align:right">89</td>
+<td style="text-align:right">86</td>
+</tr>
+<tr>
+<td>E7</td>
+<td>B+P+S+A</td>
+<td style="text-align:right">128</td>
+<td style="text-align:right">125</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nguồn bảng:</em> <code>outputs/phase7_feature_group_audit.csv</code>, cột <code>experiment_id/feature_groups/n_raw_features/n_final_features</code>. Các cột được thống kê theo artifact lịch sử; Phase 10 xác nhận số predictor giữ lại giống nhau ở mọi outer fold cho E0–E7 (<code>outputs/remediation_final_comparison.csv</code>).</p>
+<p>Ablation giữ Ridge, grid alpha, outer assignments và quy tắc tổng hợp metric cố định; chỉ thay nhóm cột đầu vào. E0 là B; E1, E2, E3 lần lượt thêm P, S, A; E4, E5, E6 kết hợp hai nhóm bổ sung; E7 chứa tất cả. Không một cấu hình E0–E7 nào có controls. Việc so E1 với E0 mô tả giá trị tăng thêm của P <strong>trong điều kiện B</strong>, còn so E7 với E5 mô tả việc thêm S <strong>trong điều kiện B+P+A</strong>. Các chênh lệch này phụ thuộc mô hình Ridge và dữ liệu quan sát, không thể nâng thành phát biểu một nhóm hành vi “gây ra” điểm cao hơn. [Nguồn: <code>notebooks/07_ablation_study.ipynb</code>, mục 7.4–7.10; <code>outputs/phase7_feature_group_audit.csv</code>.]</p>
+<h2 id="310-interpretation-và-robustness">3.10. Interpretation và Robustness</h2>
+<p>Phase 8 tái fit Ridge E0/E5/E7 trên outer train folds, kiểm tra dự đoán khớp Phase 7 rồi mới tính permutation importance trên outer test (10 hoán vị), hệ số Ridge đã chuẩn hóa, chênh lệch ghép theo fold và sinh viên, phân tích theo vùng điểm và bootstrap 2.000 lần ở cấp sinh viên. Các phép này mô tả mô hình và độ bất định có điều kiện, không chứng minh biến hành vi tác động đến điểm. [Nguồn: <code>notebooks/08_interpretation_robustness.ipynb</code>, mục 8.5–8.26; <code>outputs/phase8_analysis_config.json</code>.]</p>
+<p>Phase 8 còn hoán vị cả nhóm B/P/S/A để tránh chỉ nhìn một cột có thể bị che bởi cột tương quan. Tính ổn định hệ số được mô tả bằng số fold mang dấu dương/âm, không diễn giải hệ số như “thêm một hành động sẽ tăng điểm bao nhiêu”. Sai số theo vùng điểm dùng điểm thật để phân nhóm <strong>sau</strong> khi dự đoán. Phân tích bỏ từng sinh viên khỏi phép tính delta đánh giá độ nhạy của metric, không refit mô hình như leave-one-out CV. Bootstrap 2.000 lần lấy lại ID sinh viên có hoàn lại; mỗi ID mang toàn bộ năm lỗi OOF để giữ cấu trúc lặp. [Nguồn: <code>notebooks/08_interpretation_robustness.ipynb</code>, mục 8.16–8.26; <code>outputs/phase8_influential_student_analysis.csv</code>.]</p>
+<h2 id="311-audit-và-kiểm-định-kỹ-thuật">3.11. Audit và kiểm định kỹ thuật</h2>
+<p>Phase 9 rà soát bảng dữ liệu, leakage, CV, phép tính metric và claim. Phase 10 đưa lọc hằng/trùng vào train fold, căn khóa 11.000 dự đoán E0–E7 so với bản lịch sử, rồi tái lập từ feature CSV đã xác minh trong workspace sạch dùng Python hiện tại. Quét raw và phát lại thứ tự sự kiện cung cấp bằng chứng về các phép tổng hợp đã kiểm tra; chưa tương đương Run All toàn pipeline từ raw. [Nguồn: <code>outputs/audit_final_report.md</code>; <code>outputs/remediation_final_validation.md</code>; <code>outputs/remediation_final_status.json</code>.]</p>
+<p>Quy trình kiểm định có ba tầng. Tầng <strong>artifact</strong> đối chiếu ID, target, số cột, OOF, metric, hash và tính nhất quán giữa Phase 5–8. Tầng <strong>phương pháp</strong> so kết quả lịch sử với fold-safe filter trên đúng outer splits và inner tuning. Tầng <strong>nguồn raw</strong> phát lại các phép đếm/chuyển tiếp để kiểm tra feature provenance. Các tầng này trả lời những câu hỏi khác nhau: số liệu có nhất quán không, cảnh báo preprocessing có làm đổi kết quả không, và phép tổng hợp có khớp raw ở những cột đã xét không. Chúng không thay thế một lần chạy mới xuyên suốt Phase 2–8 trong môi trường package độc lập. [Nguồn: <code>outputs/audit_final_report.md</code>; <code>outputs/remediation_final_validation.md</code>; <code>outputs/remediation_final_status.json</code>.]</p>
+<h1 class="chapter" id="chương-4-thực-nghiệm-và-đánh-giá">CHƯƠNG 4. THỰC NGHIỆM VÀ ĐÁNH GIÁ</h1>
+<h2 id="41-thiết-lập-thực-nghiệm">4.1. Thiết lập thực nghiệm</h2>
+<p>Tất cả các bảng metric chính dùng 25 outer folds từ RepeatedKFold 5×5, <code>random_state=42</code>; mỗi outer train fold dùng inner KFold 5, shuffle và <code>random_state=42</code> để chọn cấu hình theo MAE. Ridge thử alpha 0,01; 0,1; 1; 10; 100; 1000. Dự đoán OOF và assignment được lưu theo <code>user_id</code>, <code>repeat</code>, <code>fold</code>. Đây là đánh giá nội bộ với các test folds lặp, không phải test set ngoài cohort. [Nguồn: <code>outputs/cv_fold_assignments.csv</code>; <code>outputs/phase8_analysis_config.json</code>; <code>notebooks/05_baseline_ml.ipynb</code>, ô mã 5, 7.]</p>
+<p>Đối với Random Forest, grid Phase 5–6 gồm bốn cấu hình với <code>n_estimators</code> 60/100, <code>max_depth</code> None/4/6, <code>min_samples_leaf</code> 2/3/5 và <code>max_features</code> 0,5/0,7/1,0 ở những tổ hợp định sẵn. Gradient Boosting cũng có bốn cấu hình với <code>n_estimators</code> 60/100, <code>learning_rate</code> 0,03/0,05/0,1, <code>max_depth</code> 1/2/3, <code>min_samples_leaf</code> 5/10 và <code>subsample</code> 0,8/1,0. Các tập giá trị này <strong>không</strong> là lưới tích Descartes của mọi tổ hợp; mỗi hàng dictionary trong code là một cấu hình được thử. [Nguồn: <code>notebooks/05_baseline_ml.ipynb</code>, ô mã 7; <code>notebooks/06_improved_ml_comparison.ipynb</code>, ô mã 6.]</p>
+<p><code>outputs/remediation_final_clean_environment.json</code> ghi Python 3.13.12 cùng NumPy 2.4.3, pandas 3.0.1, scikit-learn 1.9.1 và SciPy 1.17.1 <strong>cho lượt kiểm tra tái lập từ feature CSV</strong>. Tệp này cũng ghi <code>separately_installed_packages=false</code>. Repository không chứng minh đó là phiên bản phần mềm khi tạo toàn bộ kết quả lịch sử; báo cáo không gán thông số phần cứng hoặc thời gian chạy mà không có artifact. MAE là chỉ tiêu chính để sắp xếp cấu hình; RMSE và R² được báo song song để nhận diện sai số lớn và chất lượng tương đối trên mỗi fold.</p>
+<h2 id="42-kết-quả-khám-phá-dữ-liệu">4.2. Kết quả khám phá dữ liệu</h2>
+<p>Trên 275 người, <code>proposal_score</code> trải từ 0 đến 15, trung bình 11,812 và trung vị 12,0. Phân tích sai số Phase 8 theo ba vùng điểm cho thấy 121 người nhóm Low, 84 người Middle, 70 người High theo ngưỡng 11,5 và 13,0. Các nhóm này được xác định bằng điểm thật để phân tích sau đánh giá, không phải input mô hình. [Nguồn: <code>notebooks/05_baseline_ml.ipynb</code>, ô Markdown 20; <code>outputs/phase8_score_group_error.csv</code>, <code>n_students/lower_tertile_cut/upper_tertile_cut</code>.]</p>
+<p><strong>Bảng 4.1. Các mô tả EDA được lưu trong notebook Phase 3.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Chỉ báo</th>
+<th style="text-align:right">Giá trị</th>
+<th>Ý nghĩa trong phân tích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>proposal_score</code>: trung bình; trung vị; Q1–Q3</td>
+<td style="text-align:right">11,812; 12,0; 10,5–13,5</td>
+<td>Điểm tập trung ở vùng cao của thang 0–15.</td>
+</tr>
+<tr>
+<td>Số điểm ngoại lệ theo quy tắc IQR</td>
+<td style="text-align:right">3</td>
+<td>Cần xem sai số vùng điểm thấp, không tự động loại người học.</td>
+</tr>
+<tr>
+<td>Số prompt; trung vị prompt/người; khoảng</td>
+<td style="text-align:right">3.542; 11; 2–64</td>
+<td>Mức hội thoại khác nhau giữa người học.</td>
+</tr>
+<tr>
+<td>Nhãn <code>Idea-exploration-Judgement</code>; <code>Writing-Advice</code></td>
+<td style="text-align:right">1.543 (43,56%); 795 (22,44%)</td>
+<td>Hai nhãn chiếm phần lớn prompt, nhưng không đo chất lượng hỏi.</td>
+</tr>
+<tr>
+<td>Số event hệ thống; người có log</td>
+<td style="text-align:right">7.542.124; 275</td>
+<td>Event nhiều hơn rất nhiều số đơn vị hồi quy.</td>
+</tr>
+<tr>
+<td>Spearman <code>reading_count</code> với điểm</td>
+<td style="text-align:right">0,1219</td>
+<td>Liên hệ đơn biến yếu, không là tác động nhân quả.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nguồn bảng:</em> <code>notebooks/03_eda_FIXED.ipynb</code>, output đã lưu ở ô mã 3, 5, 7, 12; các con số prompt là số lượt trong notebook EDA, không thay thế đếm theo bảng feature nếu quy tắc khác.</p>
+<p><img alt="Hình 4.1. Phân bố và boxplot điểm đề xuất." src="figures/eda_score_distribution.png"/></p>
+<p><em>Hình 4.1.</em> Nguồn: ảnh lưu trong output ô 3 của <code>notebooks/03_eda_FIXED.ipynb</code>, trích xuất nguyên ảnh bằng <code>reports/make_report_figures.py</code>. Phần lớn điểm nằm khoảng 10–15, song vẫn có những điểm thấp. Hình này giải thích vì sao chỉ báo lỗi trung bình có thể che lỗi lớn ở sinh viên vùng thấp.</p>
+<p><img alt="Hình 4.2. Phân bố số prompt và nhãn ý định." src="figures/eda_dialogue_intents.png"/></p>
+<p><em>Hình 4.2.</em> Nguồn: output ô 5 của <code>notebooks/03_eda_FIXED.ipynb</code>, trích xuất bằng <code>reports/make_report_figures.py</code>. Số lượt hỏi phân tán; nhãn Judgement và Writing-Advice thường gặp. Điều này hỗ trợ tách đặc trưng tần suất khỏi tỷ lệ mục đích hội thoại, song không nói nhãn nào làm điểm tăng.</p>
+<p><img alt="Hình 4.3. Phân bố nhóm sự kiện hệ thống." src="figures/eda_process_actions.png"/></p>
+<p><em>Hình 4.3.</em> Nguồn: output ô 8 của <code>notebooks/03_eda_FIXED.ipynb</code>. <code>READ_FEEDBACK_CHATBOT</code>, <code>WRITE_ESSAY</code> và <code>READING_MATERIALS</code> có số event lớn nhất trong nhóm hiển thị; các hành động annotation/paste ít gặp hơn. Thang số lần rất lệch, là cơ sở thực tế cho ratio và log1p trong Phase 4.</p>
+<p><img alt="Hình 4.4. Tương quan Spearman giữa các chỉ báo EDA và điểm." src="figures/eda_correlations.png"/></p>
+<p><em>Hình 4.4.</em> Nguồn: output ô 13 của <code>notebooks/03_eda_FIXED.ipynb</code>. Tương quan với điểm thấp hơn nhiều so với tương quan giữa một số predictor với nhau; <code>prompt_Revise</code> và <code>revise_count</code> trùng hoàn toàn trong bảng EDA. Đây là dấu hiệu cần chú ý tới cột trùng và đa cộng tuyến, không là kết luận rằng mọi biến đều vô ích trong mô hình đa biến.</p>
+<h2 id="43-kết-quả-baseline">4.3. Kết quả Baseline</h2>
+<p><strong>Bảng 4.2. Kết quả 25 outer folds trên B (đơn vị MAE/RMSE: điểm).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Mô hình</th>
+<th style="text-align:right">MAE</th>
+<th style="text-align:right">RMSE</th>
+<th style="text-align:right">R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DummyRegressor</td>
+<td style="text-align:right">1,5191</td>
+<td style="text-align:right">1,9795</td>
+<td style="text-align:right">-0,0539</td>
+</tr>
+<tr>
+<td>Ridge</td>
+<td style="text-align:right">1,5229</td>
+<td style="text-align:right">1,9970</td>
+<td style="text-align:right">-0,0721</td>
+</tr>
+<tr>
+<td>Gradient Boosting</td>
+<td style="text-align:right">1,5577</td>
+<td style="text-align:right">2,0371</td>
+<td style="text-align:right">-0,1235</td>
+</tr>
+<tr>
+<td>Random Forest</td>
+<td style="text-align:right">1,5939</td>
+<td style="text-align:right">2,0656</td>
+<td style="text-align:right">-0,1666</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nguồn bảng:</em> <code>outputs/baseline_model_results.csv</code>, cột <code>model/mean_MAE/mean_RMSE/mean_R2</code>. Dummy có MAE nhỏ nhất trong bốn hàng; không thể kết luận các đặc trưng B đã tạo lợi thế dự đoán so với mốc đơn giản. Ridge tiếp tục được dùng làm thuật toán học cố định cho câu hỏi so sánh biểu diễn. Các R² âm củng cố việc hiệu quả dự đoán vẫn yếu.</p>
+<p>Trên thang 15 điểm, MAE Dummy 1,5191 tương đương sai số tuyệt đối trung bình khoảng 1,52 điểm cho một dự đoán held-out; Ridge là 1,5229. Tỷ lệ MAE/thang điểm khoảng 10% chỉ là cách quy đổi đơn vị, không là tỷ lệ “chính xác 90%”. RMSE Dummy cũng thấp nhất trong bốn thuật toán, cho thấy đổi sang lỗi bình phương không đảo kết luận baseline. Dù Ridge là mô hình học tốt nhất theo MAE trong ba mô hình học, nó vẫn thua Dummy khoảng 0,0039 điểm MAE và chỉ thắng Dummy 11/25 fold ghép. [Nguồn: <code>outputs/baseline_model_results.csv</code>, <code>mean_MAE/mean_RMSE</code>; <code>notebooks/05_baseline_ml.ipynb</code>, ô Markdown 20.]</p>
+<p>Một điểm phương pháp cần giữ là việc chọn Ridge cho Phase 7 không phải chứng cứ baseline đã thành công. Nó là quyết định giữ <strong>cùng thuật toán học</strong> để so nhóm đặc trưng, vì Dummy không sử dụng predictor và không thể trả lời liệu thêm P/S/A có ích hay không. Sự hiện diện của mốc Dummy trong mọi so sánh chính giữ cho kết quả ablation không bị diễn giải theo chiều chỉ “đánh bại một Ridge baseline yếu”.</p>
+<p>Độ lệch chuẩn MAE giữa 25 folds là 0,1490 cho Dummy, 0,1573 cho Ridge, 0,1580 cho Gradient Boosting và 0,1370 cho Random Forest. Những giá trị này lớn hơn nhiều chênh lệch mean MAE giữa Dummy và Ridge; cách chia và thành phần test có ảnh hưởng đáng kể đến lỗi của từng fold. Tuy vậy, vì folds từ năm lần lặp chia sẻ người học, không thể lấy 25 fold làm 25 quan sát độc lập rồi lập một khoảng tin cậy t thông thường. [Nguồn: <code>outputs/baseline_model_results.csv</code>, <code>std_MAE/n_folds</code>; <code>notebooks/05_baseline_ml.ipynb</code>, ô Markdown 20.]</p>
+<p>Một số điểm rất thấp, gồm 0, 3,5 và 5,0, được giữ lại thay vì xem là lỗi dữ liệu và loại bỏ. Dummy luôn dự đoán quanh trung bình train, nên những trường hợp này dễ có sai số lớn; các mô hình học từ B cũng chưa cải thiện rõ theo MAE. Bài học từ baseline là phải xem <strong>phân bố sai số theo điểm thật</strong> song song với một metric toàn tập, được triển khai ở Phase 8. [Nguồn: <code>notebooks/05_baseline_ml.ipynb</code>, ô Markdown 20; <code>outputs/baseline_error_analysis.csv</code>, <code>score_group/absolute_error</code>.]</p>
+<h2 id="44-kết-quả-improved">4.4. Kết quả Improved</h2>
+<p><strong>Bảng 4.3. Ridge trong bốn biểu diễn Phase 6.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Biểu diễn</th>
+<th style="text-align:right">MAE</th>
+<th style="text-align:right">RMSE</th>
+<th style="text-align:right">R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td style="text-align:right">1,5229</td>
+<td style="text-align:right">1,9970</td>
+<td style="text-align:right">-0,0721</td>
+</tr>
+<tr>
+<td>Baseline+Controls</td>
+<td style="text-align:right">1,5189</td>
+<td style="text-align:right">2,0038</td>
+<td style="text-align:right">-0,0802</td>
+</tr>
+<tr>
+<td>Improved</td>
+<td style="text-align:right">1,5152</td>
+<td style="text-align:right">1,9843</td>
+<td style="text-align:right">-0,0623</td>
+</tr>
+<tr>
+<td>Improved+Controls</td>
+<td style="text-align:right">1,5106</td>
+<td style="text-align:right">1,9899</td>
+<td style="text-align:right">-0,0687</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nguồn bảng:</em> <code>outputs/phase6_model_results.csv</code>, lọc <code>model=Ridge</code>, cột <code>experiment/mean_MAE/mean_RMSE/mean_R2</code>. Improved+Controls có MAE nhỏ nhất trong bảng này, nhưng RMSE và R² không đồng thời tốt nhất. Bảng 4.3 không dùng để chọn E5; E5 thuộc không gian tám cấu hình không có controls ở Phase 7.</p>
+<p><strong>Bảng 4.4. MAE trung bình của cả bốn thuật toán trong Phase 6.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Biểu diễn</th>
+<th style="text-align:right">Dummy</th>
+<th style="text-align:right">Ridge</th>
+<th style="text-align:right">Random Forest</th>
+<th style="text-align:right">Gradient Boosting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td style="text-align:right">1,5191</td>
+<td style="text-align:right">1,5229</td>
+<td style="text-align:right">1,5939</td>
+<td style="text-align:right">1,5577</td>
+</tr>
+<tr>
+<td>Baseline+Controls</td>
+<td style="text-align:right">1,5191</td>
+<td style="text-align:right">1,5189</td>
+<td style="text-align:right">1,5811</td>
+<td style="text-align:right">1,5511</td>
+</tr>
+<tr>
+<td>Improved</td>
+<td style="text-align:right">1,5191</td>
+<td style="text-align:right">1,5152</td>
+<td style="text-align:right">1,5665</td>
+<td style="text-align:right">1,5698</td>
+</tr>
+<tr>
+<td>Improved+Controls</td>
+<td style="text-align:right">1,5191</td>
+<td style="text-align:right">1,5106</td>
+<td style="text-align:right">1,5602</td>
+<td style="text-align:right">1,5620</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nguồn bảng:</em> <code>outputs/phase6_model_results.csv</code>, <code>experiment/model/mean_MAE</code>. Dummy không thay đổi theo biểu diễn vì chỉ dự đoán mean target train. Ridge giảm MAE khi chuyển Baseline→Improved khoảng 0,0077, nhưng chỉ thắng ở 14/25 fold ghép; Random Forest cũng giảm MAE khoảng 0,0274, còn Gradient Boosting <strong>tăng</strong> MAE khoảng 0,0121. Do vậy, thêm đặc trưng không cải thiện nhất quán mọi thuật toán. [Nguồn: <code>notebooks/06_improved_ml_comparison.ipynb</code>, ô Markdown 19; <code>outputs/phase6_paired_comparison.csv</code>.]</p>
+<p>Với Ridge, thêm controls vào Improved giảm MAE từ 1,5152 xuống 1,5106 nhưng RMSE tăng từ 1,9843 lên 1,9899 và R² giảm từ -0,0623 xuống -0,0687. Cách đọc đúng là tín hiệu nhỏ và phụ thuộc metric, không là bằng chứng các biến nền gây tác động lên kết quả. Trong cả bốn biểu diễn, RMSE của Dummy 1,9795 vẫn thấp hơn Ridge; mọi R² trung bình của các mô hình học trong bảng Phase 6 âm. [Nguồn: <code>outputs/phase6_model_results.csv</code>, các cột <code>mean_RMSE/mean_R2</code>.]</p>
+<h2 id="45-kết-quả-ablation-e0e7">4.5. Kết quả Ablation E0–E7</h2>
+<p><strong>Bảng 4.5. Ridge theo nhóm đặc trưng (trung bình 25 outer folds).</strong></p>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Nhóm</th>
+<th style="text-align:right">Predictor dùng</th>
+<th style="text-align:right">MAE</th>
+<th style="text-align:right">RMSE</th>
+<th style="text-align:right">R²</th>
+<th style="text-align:right">ΔMAE so E0</th>
+<th style="text-align:right">Thắng/thua E0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E0</td>
+<td>B</td>
+<td style="text-align:right">47</td>
+<td style="text-align:right">1,5229</td>
+<td style="text-align:right">1,9970</td>
+<td style="text-align:right">-0,0721</td>
+<td style="text-align:right">0,0000</td>
+<td style="text-align:right">—</td>
+</tr>
+<tr>
+<td>E1</td>
+<td>B+P</td>
+<td style="text-align:right">86</td>
+<td style="text-align:right">1,5159</td>
+<td style="text-align:right">1,9898</td>
+<td style="text-align:right">-0,0664</td>
+<td style="text-align:right">-0,0070</td>
+<td style="text-align:right">17/8</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>B+S</td>
+<td style="text-align:right">84</td>
+<td style="text-align:right">1,5254</td>
+<td style="text-align:right">1,9913</td>
+<td style="text-align:right">-0,0677</td>
+<td style="text-align:right">+0,0024</td>
+<td style="text-align:right">10/15</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>B+A</td>
+<td style="text-align:right">49</td>
+<td style="text-align:right">1,5206</td>
+<td style="text-align:right">1,9966</td>
+<td style="text-align:right">-0,0716</td>
+<td style="text-align:right">-0,0023</td>
+<td style="text-align:right">20/5</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>B+P+S</td>
+<td style="text-align:right">123</td>
+<td style="text-align:right">1,5188</td>
+<td style="text-align:right">1,9857</td>
+<td style="text-align:right">-0,0639</td>
+<td style="text-align:right">-0,0041</td>
+<td style="text-align:right">13/12</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>B+P+A</td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">1,5126</td>
+<td style="text-align:right">1,9884</td>
+<td style="text-align:right">-0,0648</td>
+<td style="text-align:right">-0,0104</td>
+<td style="text-align:right">18/7</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>B+S+A</td>
+<td style="text-align:right">86</td>
+<td style="text-align:right">1,5223</td>
+<td style="text-align:right">1,9905</td>
+<td style="text-align:right">-0,0668</td>
+<td style="text-align:right">-0,0006</td>
+<td style="text-align:right">11/14</td>
+</tr>
+<tr>
+<td>E7</td>
+<td>B+P+S+A</td>
+<td style="text-align:right">125</td>
+<td style="text-align:right">1,5152</td>
+<td style="text-align:right">1,9843</td>
+<td style="text-align:right">-0,0623</td>
+<td style="text-align:right">-0,0077</td>
+<td style="text-align:right">14/11</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nguồn bảng:</em> <code>outputs/phase7_ablation_results.csv</code>, cột <code>experiment_id/feature_groups/mean_MAE/mean_RMSE/mean_R2/delta_MAE_vs_E0/folds_win_E0/folds_lose_E0</code>; <code>outputs/phase7_feature_group_audit.csv</code>, <code>n_final_features</code>. Số liệu làm tròn bốn chữ số thập phân. E5 có MAE thấp nhất trong <strong>tám cấu hình này</strong>; E7 có RMSE thấp nhất trong bảng. E2 cho thấy việc chỉ thêm S vào B làm MAE cao hơn. Không có bằng chứng về lợi ích tăng thêm ổn định của S. Mọi R² trung bình vẫn âm, và E5 được chọn sau khi xem nhiều cấu hình; “thấp nhất đã quan sát” không đồng nghĩa với vượt trội đã được chứng minh.</p>
+<p><img alt="Hình 4.5. MAE trung bình của tám cấu hình Ridge và mốc Dummy." src="figures/ablation_mean_mae.png"/></p>
+<p><em>Hình 4.5.</em> Nguồn: <code>outputs/phase7_ablation_results.csv</code>, <code>mean_MAE</code> và <code>outputs/baseline_model_results.csv</code>, Dummy <code>mean_MAE</code>; vẽ bằng <code>reports/make_report_figures.py</code>. Trục tung được phóng để thấy các chênh lệch nhỏ; <strong>không</strong> bắt đầu từ 0, nên cần đọc số ghi trên từng điểm. E5 thấp nhất nhưng cách E7 chỉ khoảng 0,0027 điểm MAE.</p>
+<p>Số predictor không quyết định thứ hạng: E7 dùng 125 cột và kém E5 dùng 88 cột theo MAE, còn E2 dùng 84 cột vẫn kém E0 dùng 47. E3 thắng E0 ở 20/25 fold nhưng lợi thế mean MAE chỉ 0,0023; số fold thắng một mình không phản ánh kích thước cải thiện. Phân tích chỉ dùng transition features cho S cũng không đảo kết luận: <code>B+S_transition</code> có MAE 1,5277, <code>B+P+S_transition</code> 1,5198, so với B 1,5229 và B+P 1,5159. [Nguồn: <code>outputs/phase7_sequence_sensitivity.csv</code>, <code>configuration/mean_MAE</code>; <code>outputs/phase7_ablation_results.csv</code>.]</p>
+<h2 id="46-giải-thích-mô-hình">4.6. Giải thích mô hình</h2>
+<p>Trong E5, ba đặc trưng có mean permutation importance lớn nhất là <code>task_duration_minutes</code> (0,006440), <code>annotation_count</code> (0,003235) và <code>log1p_navigation_count</code> (0,002890) điểm MAE. Hoán vị cả nhóm làm MAE E5 tăng trung bình 0,014642 với P, 0,008257 với B và 0,003441 với A. Các giá trị nhỏ, chịu ảnh hưởng tương quan giữa predictor và cấu hình mô hình. [Nguồn: <code>outputs/phase8_permutation_summary.csv</code>, E5, <code>mean_importance_MAE</code>; <code>outputs/phase8_summary.csv</code>, <code>finding=group_importance</code>.]</p>
+<p><strong>Bảng 4.6. Năm cột có mean permutation importance cao nhất trong E5.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Đặc trưng</th>
+<th>Nhóm</th>
+<th style="text-align:right">Tăng MAE khi hoán vị</th>
+<th style="text-align:right">Fold dương/25</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task_duration_minutes</code></td>
+<td>P</td>
+<td style="text-align:right">0,006440</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td><code>annotation_count</code></td>
+<td>A</td>
+<td style="text-align:right">0,003235</td>
+<td style="text-align:right">22</td>
+</tr>
+<tr>
+<td><code>log1p_navigation_count</code></td>
+<td>P</td>
+<td style="text-align:right">0,002890</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td><code>response_answer_suggestion_ratio</code></td>
+<td>B</td>
+<td style="text-align:right">0,002590</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td><code>avg_event_gap_seconds</code></td>
+<td>P</td>
+<td style="text-align:right">0,002328</td>
+<td style="text-align:right">22</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nguồn bảng:</em> <code>outputs/phase8_permutation_summary.csv</code>, E5, sắp theo <code>mean_importance_MAE</code>, cột <code>feature_name/feature_group/positive_folds</code>. Độ lớn ở thang phần nghìn điểm MAE; khác biệt vài phần nghìn không chứng minh tầm quan trọng giáo dục của một hành vi.</p>
+<p><img alt="Hình 4.6. Các đặc trưng có permutation importance cao nhất." src="../outputs/phase8_figure_01_top_features.png"/></p>
+<p><em>Hình 4.6.</em> Nguồn: <code>outputs/phase8_figure_01_top_features.png</code>, tạo từ kết quả Phase 8. Trục importance biểu thị thay đổi MAE khi hoán vị trên outer test; không là hệ số nhân quả. Cùng một đặc trưng có thể được mô hình sử dụng nhưng không làm giảm MAE tổng thể khi thêm cả nhóm, do thông tin chồng lấn và nhiễu.</p>
+<p><img alt="Hình 4.7. Permutation importance theo nhóm." src="../outputs/phase8_figure_03_groups.png"/></p>
+<p><em>Hình 4.7.</em> Nguồn: <code>outputs/phase8_figure_03_groups.png</code>; bảng số tương ứng ở <code>outputs/phase8_group_importance.csv</code> và <code>outputs/phase8_summary.csv</code>. Trong E5, P có importance quan sát cao hơn B và A; trong E7, S cũng có giá trị dương, nhưng E7 vẫn kém E5 theo MAE. Importance <strong>bên trong một mô hình đã fit</strong> khác với hiệu quả tăng thêm khi đưa nhóm vào một mô hình mới.</p>
+<p>Hệ số Ridge chuẩn hóa bổ sung một góc nhìn khác: <code>task_duration_minutes</code> có mean coefficient +0,0501 và dấu dương 25/25 fold; <code>response_answer_suggestion_ratio</code> có -0,0368 và dấu âm 25/25. Dấu ổn định là một đặc tính của fit trên các fold lặp, <strong>không</strong> cho phép nói thời gian làm bài làm điểm tăng hoặc tỷ lệ gợi ý làm điểm giảm. Cả hai cột có thể phản ánh các điều kiện nền chưa đo hoặc phụ thuộc vào cột tương quan. [Nguồn: <code>outputs/phase8_coefficient_stability.csv</code>, E5, <code>mean_coefficient/positive_folds/negative_folds</code>; [3].]</p>
+<p><img alt="Hình 4.8. Hệ số Ridge chuẩn hóa qua 25 folds của E5." src="../outputs/phase8_figure_02_coefficients.png"/></p>
+<p><em>Hình 4.8.</em> Nguồn: <code>outputs/phase8_figure_02_coefficients.png</code>; dữ liệu ở <code>outputs/phase8_coefficient_stability.csv</code>. Hình cho thấy phân bố hệ số của các cột được chọn trong 25 lần fit; chúng không là mức thay đổi điểm do một hành động đơn lẻ.</p>
+<h2 id="47-độ-vững-và-phân-tích-sai-số">4.7. Độ vững và phân tích sai số</h2>
+<p><strong>Bảng 4.7. Bootstrap 2.000 lần ở cấp 275 sinh viên cho ΔMAE (ứng viên − đối chứng).</strong></p>
+<table>
+<thead>
+<tr>
+<th>So sánh</th>
+<th style="text-align:right">ΔMAE quan sát</th>
+<th style="text-align:right">Khoảng percentile 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E5 − E0</td>
+<td style="text-align:right">-0,01036</td>
+<td style="text-align:right">[-0,03123; 0,01100]</td>
+</tr>
+<tr>
+<td>E5 − Dummy</td>
+<td style="text-align:right">-0,00651</td>
+<td style="text-align:right">[-0,03949; 0,02650]</td>
+</tr>
+<tr>
+<td>E5 − E7</td>
+<td style="text-align:right">-0,00268</td>
+<td style="text-align:right">[-0,01615; 0,01030]</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nguồn bảng:</em> <code>outputs/phase8_bootstrap_uncertainty.csv</code>, <code>candidate/reference/observed_delta_MAE/ci_2_5/ci_97_5/n_students/n_bootstrap</code>. Cả ba khoảng chứa 0. Đây là bất định có điều kiện trên cohort, các mô hình đã fit và việc chọn E5 sau khi xem các cấu hình; không phải kiểm định xác nhận độc lập.</p>
+<p>Chênh lệch E5−Dummy âm ở 13/25 fold và dương ở 12/25; E5−E0 âm ở 18/25. Điều này giải thích vì sao một mean delta âm không đủ mô tả độ vững so với mốc đơn giản. <code>outputs/phase8_influential_student_analysis.csv</code> cho thấy phép loại contribution của từng người khỏi delta không đảo dấu ở ba cặp E5−E0, E5−Dummy, E5−E7; tuy nhiên phép này <strong>không refit</strong> nên chỉ kiểm tra độ nhạy của metric đã có. [Nguồn: <code>outputs/phase8_summary.csv</code>, các dòng <code>fold_delta</code>; <code>outputs/phase8_influential_student_analysis.csv</code>, cột <code>sign_reversal</code>.]</p>
+<p><img alt="Hình 4.9. Phân bố bootstrap của chênh lệch MAE E5−Dummy." src="../outputs/phase8_figure_05_bootstrap_dummy.png"/></p>
+<p><em>Hình 4.9.</em> Nguồn: <code>outputs/phase8_figure_05_bootstrap_dummy.png</code>; khoảng percentile tương ứng ở <code>outputs/phase8_bootstrap_uncertainty.csv</code>. Biểu đồ cho thấy phân bố resample của E5−Dummy, vạch đỏ là chênh lệch quan sát và vạch đen là 0. Khoảng 95% cắt qua 0, phù hợp với nhận định chưa có bằng chứng xác nhận lợi thế ổn định.</p>
+<p>Phân tích theo nhóm điểm cho E5 cho thấy MAE trung bình sinh viên ở Low là 1,7287, Middle 0,6784, High 2,1398. Sai số cao ở vùng cực trị gợi ý dự đoán co về vùng giữa; đây là mô tả lỗi, không là kiểm định phân nhóm công bằng. [Nguồn: <code>outputs/phase8_score_group_error.csv</code>, E5, <code>n_students/mean_student_OOF_MAE/mean_signed_error</code>.]</p>
+<p><strong>Bảng 4.8. Sai số E5 và Dummy theo vùng điểm thật.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Vùng điểm</th>
+<th style="text-align:right">Số sinh viên</th>
+<th style="text-align:right">MAE E5</th>
+<th style="text-align:right">MAE Dummy</th>
+<th style="text-align:right">Sai số có dấu E5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low</td>
+<td style="text-align:right">121</td>
+<td style="text-align:right">1,7287</td>
+<td style="text-align:right">1,7250</td>
+<td style="text-align:right">+1,7166</td>
+</tr>
+<tr>
+<td>Middle</td>
+<td style="text-align:right">84</td>
+<td style="text-align:right">0,6784</td>
+<td style="text-align:right">0,6983</td>
+<td style="text-align:right">-0,6503</td>
+</tr>
+<tr>
+<td>High</td>
+<td style="text-align:right">70</td>
+<td style="text-align:right">2,1398</td>
+<td style="text-align:right">2,1480</td>
+<td style="text-align:right">-2,1382</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nguồn bảng:</em> <code>outputs/phase8_score_group_error.csv</code>, <code>score_group/model/n_students/mean_student_OOF_MAE/mean_signed_error</code>. Sai số có dấu là <img alt="\hat y-y" class="inline-math" src="pdf_assets/math_24.png"/>: dương ở Low nghĩa dự đoán cao hơn điểm thật; âm ở High nghĩa thấp hơn. E5 cải thiện một phần ở Middle/High nhưng kém Dummy nhẹ ở Low. Vì nhóm được xác định từ điểm thật sau đánh giá, bảng này không thể dùng để phân nhóm người học trước khi biết điểm.</p>
+<p><img alt="Hình 4.10. Sai số theo vùng điểm thật." src="../outputs/phase8_figure_06_score_groups.png"/></p>
+<p><em>Hình 4.10.</em> Nguồn: <code>outputs/phase8_figure_06_score_groups.png</code>; bảng số gốc <code>outputs/phase8_score_group_error.csv</code>. Lỗi lớn ở hai vùng cực trị làm rõ hạn chế thực tế bị che bởi một MAE toàn tập.</p>
+<p><img alt="Hình 4.11. Chênh lệch lỗi của E5 so với E0 ở cấp sinh viên." src="../outputs/phase8_figure_04_student_delta.png"/></p>
+<p><em>Hình 4.11.</em> Nguồn: <code>outputs/phase8_figure_04_student_delta.png</code>; bảng số <code>outputs/phase8_student_errors.csv</code>, cột <code>delta_E5_vs_E0</code>. Mỗi cột histogram đếm <strong>sinh viên</strong>, sau khi gộp năm lỗi OOF của cùng người. Phân bố có cả giá trị âm lẫn dương: lợi ích trung bình của E5 không có nghĩa mọi sinh viên được dự đoán tốt hơn. Đường mean nằm rất gần 0 so với độ trải theo người.</p>
+<p><img alt="Hình 4.12. Chênh lệch MAE ghép theo outer fold." src="../outputs/phase8_figure_07_fold_deltas.png"/></p>
+<p><em>Hình 4.12.</em> Nguồn: <code>outputs/phase8_figure_07_fold_deltas.png</code>; bảng số <code>outputs/phase8_fold_robustness.csv</code>, <code>candidate/reference/repeat/fold/delta_MAE</code>. Hình cho thấy các so sánh E5−E0, E7−E0, E5−E7 và E5−Dummy có fold nghiêng theo cả hai chiều. Đây là phân bố mô tả của 25 test folds <strong>chồng lấn giữa các repeat</strong>, không phải cơ sở cho một kiểm định độc lập trên 25 mẫu.</p>
+<p>Hai hình trên bổ sung hai góc nhìn cho bảng bootstrap. Hình 4.11 hỏi chênh lệch được phân bố <strong>giữa người học</strong> như thế nào; Hình 4.12 hỏi chênh lệch thay đổi <strong>giữa các lần chia fold</strong> ra sao. Bootstrap ở Bảng 4.7 lấy mẫu lại cấp sinh viên, không trực tiếp lấy 25 fold làm đơn vị độc lập. Việc E5 thắng E0 ở 18 fold nhưng chỉ thắng Dummy ở 13 fold phù hợp với mức chênh lệch rất nhỏ: kết quả phụ thuộc đối chứng được chọn, và đối chứng quan trọng nhất cho giá trị ứng dụng vẫn là Dummy. [Nguồn: <code>outputs/phase8_summary.csv</code>, các dòng <code>fold_delta</code>; <code>outputs/phase8_bootstrap_uncertainty.csv</code>.]</p>
+<h2 id="48-audit-và-khả-năng-tái-lập">4.8. Audit và khả năng tái lập</h2>
+<p><strong>Bảng 4.9. Tình trạng kiểm định chính.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nội dung</th>
+<th>Kết quả đã lưu</th>
+<th>Cách dùng trong báo cáo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lọc hằng/trùng trong train fold, E0–E7</td>
+<td>8/8 PASS; 11.000 OOF khớp khóa, 0 dự đoán đổi &gt;1e-10; max sai khác 1,776e-15</td>
+<td>Có thể dùng bảng Phase 7 với giới hạn.</td>
+</tr>
+<tr>
+<td>Tái lập từ feature CSV đã xác minh</td>
+<td>PASS trong workspace sạch với Python hiện tại</td>
+<td>Chỉ khẳng định phạm vi này.</td>
+</tr>
+<tr>
+<td>Quét raw và kiểm tra sequence</td>
+<td>7.542.124 trace events; 11.275 ô sequence kiểm tra, 0 sai lệch</td>
+<td>Bằng chứng cho phép tổng hợp đã đối chiếu.</td>
+</tr>
+<tr>
+<td>Run All từ raw đến Phase 8; môi trường package độc lập</td>
+<td>NOT VERIFIED</td>
+<td>Không khẳng định tái lập đầu cuối.</td>
+</tr>
+<tr>
+<td>Khóa danh tính độc lập; timestamp nộp bài; external cohort</td>
+<td>Chưa có bằng chứng xác minh</td>
+<td>Giữ diễn giải hồi cứu và nội bộ.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nguồn bảng:</em> <code>outputs/remediation_final_validation.md</code>; <code>outputs/remediation_final_comparison.csv</code>, <code>status/n_changed_predictions/max_abs_OOF_prediction_difference</code>; <code>outputs/remediation_sequence_summary.json</code>; <code>outputs/remediation_final_status.json</code>; <code>outputs/remediation_final_issue_register.csv</code>. Phase 9 từng đánh dấu dự án NOT READY do cảnh báo lọc toàn tập và nguồn raw; Phase 10 đã giải quyết phần <strong>sai khác số học E0–E7</strong> nhưng không giải quyết mọi giới hạn dữ liệu và tái lập. [Nguồn lịch sử: <code>outputs/audit_final_report.md</code>; <code>outputs/remediation_final_report.md</code>.]</p>
+<p>So sánh fold-safe có 8/8 cấu hình PASS, 11.000 dự đoán OOF căn theo <code>(experiment_id,user_id,repeat,fold)</code>, không có dự đoán đổi trên ngưỡng 1e-10; sai khác lớn nhất khoảng 1,78×10⁻¹⁵. Best alpha và số cột giữ lại cũng không đổi ở mọi fold. Đây là bằng chứng mạnh cho việc <strong>cảnh báo lọc toàn tập không làm sai khác kết quả Phase 7 trong lần kiểm tra hiện có</strong>. Nó không xác minh các cấu hình hoặc phương pháp chưa chạy, và không biến các ước lượng CV thành kiểm định ngoài cohort. [Nguồn: <code>outputs/remediation_final_comparison.csv</code>, <code>n_changed_predictions/n_changed_best_params</code>; <code>outputs/remediation_final_validation.md</code>.]</p>
+<p>Tái lập trong workspace sạch đã fit lại từ các feature CSV được xác minh với Python hiện tại và khớp 11.000 OOF với lượt remediation, max sai khác 0 theo artifact. Không có bằng chứng cho một lần chạy Phase 2–8 từ raw workbooks trong môi trường package cài độc lập. Quét 7.542.124 trace events và phát lại 11.275 ô sequence là kiểm tra nguồn có giá trị, song câu hỏi “sự kiện có xảy ra trước khi nộp?” vẫn không thể trả lời khi file proposal thiếu completion timestamp. Vì vậy trạng thái kiểm định là <strong>dùng được các con số E0–E7 cho báo cáo nội bộ hồi cứu có giới hạn</strong>, không phải “tái lập đầu cuối hoàn toàn”. [Nguồn: <code>outputs/remediation_final_clean_comparison.csv</code>; <code>outputs/remediation_final_clean_environment.json</code>; <code>outputs/remediation_final_status.json</code>; <code>outputs/remediation_sequence_summary.json</code>.]</p>
+<p>Audit Phase 9 kiểm tra ba lớp rò rỉ cần phân biệt. Ở lớp <strong>target</strong>, báo cáo audit không tìm thấy <code>proposal_score</code>, rubric, nội dung proposal cuối hoặc survey sau nhiệm vụ trong ma trận predictor. Ở lớp <strong>tiền xử lý</strong>, việc lọc cột hằng/trùng trên toàn <img alt="X" class="inline-math" src="pdf_assets/math_22.png"/> được đánh dấu <code>WARNING</code>; Phase 10 xử lý bằng so sánh fold-safe. Ở lớp <strong>thời gian</strong>, Phase 9 cảnh báo đặc trưng hành vi tổng hợp toàn bộ log; Phase 10 xác nhận workbook proposal không có mốc hoàn thành để phân định trước/sau nộp. Khắc phục cảnh báo thứ hai không tự động giải quyết cảnh báo thứ ba. [Nguồn: <code>outputs/audit_leakage_review.csv</code>, các dòng <code>target/CV preprocessing/temporal</code>; <code>outputs/remediation_final_issue_register.csv</code>, RF-01, RF-05.]</p>
+<p>Về nguồn và tính toàn vẹn, kiểm tra raw đối chiếu số lượt hội thoại, annotation, target và count/ratio Process với bảng đã lưu mà không thấy chênh lệch trong phạm vi kiểm tra. Kiểm tra sequence phát lại thứ tự 7.542.124 event theo timestamp và thứ tự hàng nguồn, kể cả 339.231 cặp timestamp bằng nhau; 11.275 ô feature đã đối chiếu đều khớp. Kiểm tra hash 69/69 file lịch sử trong Phase 10 xác nhận các artifact liên quan không bị thay đổi trong quá trình remediation. Các kết quả này giúp truy vết số liệu báo cáo, song không thay cho một bộ package độc lập và lần Run All từ raw. [Nguồn: <code>outputs/remediation_raw_provenance_checks.csv</code>; <code>outputs/remediation_sequence_summary.json</code>; <code>outputs/remediation_final_validation.md</code>, mục “Toàn vẹn và việc còn lại”.]</p>
+<h2 id="49-thảo-luận">4.9. Thảo luận</h2>
+<p>Kết quả cho thấy tín hiệu dự đoán, nếu có, rất nhỏ so với sai số khoảng 1,5 điểm và mốc Dummy. E5 thấp nhất theo MAE trong tám cấu hình, song lợi thế so E0 và Dummy chỉ khoảng 0,010 và 0,007 điểm; các khoảng bootstrap chứa 0. R² trung bình âm ở mọi cấu hình. Đặc trưng P có importance quan sát, nhưng việc hoán vị không xác lập cơ chế gây ra điểm tốt hơn. [Nguồn: Bảng 4.2, 4.5, 4.7; <code>outputs/phase8_summary.csv</code>.]</p>
+<p>Giới hạn chủ yếu gồm 275 sinh viên ở một bối cảnh FLoRA, tỷ lệ predictor/người cao, nhiều predictor liên quan nhau, E5 được chọn từ nhiều cấu hình, sự kiện có thể không có mốc trước nộp bài, và chưa có kiểm định ngoài cohort. Phase 10 không thấy sai lệch trong các phép kiểm tra raw/sequence nhưng <code>user_id</code> trong log chưa được đối chiếu với nguồn danh tính độc lập. [Nguồn: <code>outputs/remediation_final_validation.md</code>; <code>outputs/remediation_final_issue_register.csv</code>, RF-04–RF-06.]</p>
+<p><strong>Trả lời RQ1.</strong> Trong Baseline B, không mô hình học nào có MAE trung bình thấp hơn Dummy. Điều đó cho thấy dấu vết hội thoại B trong các thuật toán và tuning đã thử chưa đem lại lợi ích dự đoán rõ ràng so với trung bình train; không chứng minh “hội thoại AI không liên quan đến học tập”. <strong>Trả lời RQ2.</strong> Một số tổ hợp thêm P/A có MAE quan sát thấp hơn E0, E5 thấp nhất trong tám tổ hợp Ridge, còn S không cho cải thiện MAE nhất quán. <strong>Trả lời RQ3.</strong> Phân tích importance xác định cột mô hình dùng, nhưng chênh lệch E5 rất nhỏ và khoảng bootstrap chứa 0; do đó chưa đủ bằng chứng gọi E5 là mô hình hiệu quả hay vượt trội ở quần thể mới.</p>
+<p>Một cách giải thích <strong>có thể</strong> cho kết quả yếu là điểm proposal phụ thuộc vào chất lượng lập luận, kiến thức nền và điều kiện nhiệm vụ mà các phép đếm sự kiện không đo trực tiếp; đây là giả thuyết suy luận, chưa được kiểm nghiệm bởi nghiên cứu này. Một khả năng khác là 125 predictor so với 275 người tạo nhiễu và quá khớp trong một số thuật toán, phù hợp với việc Gradient Boosting kém hơn khi mở rộng biểu diễn, nhưng cũng chưa phải chẩn đoán nhân quả về cơ chế lỗi. Vì thế thảo luận ưu tiên ranh giới của phép đo và đánh giá hơn việc diễn giải hậu nghiệm từng cột có importance dương.</p>
+<h3 id="491-tính-hợp-lệ-của-phép-đo">4.9.1. Tính hợp lệ của phép đo</h3>
+<p>Tên đề tài dùng khái niệm rộng “kết quả học tập”, nhưng biến thực tế là điểm của một bản đề xuất dự án. Điểm này có giá trị vì gắn với sản phẩm được chấm, song không đại diện đầy đủ cho hiểu biết lâu dài, kết quả học phần hay năng lực làm việc. Tương tự, <code>total_prompts</code> đo số lượt, <code>task_duration_minutes</code> đo khoảng từ event đầu đến cuối, và <code>annotation_count</code> đo số hàng log; các cột ấy không trực tiếp đo tư duy phản biện, mức tập trung hay chất lượng câu hỏi. Winne [3] và Fan và cộng sự [4] nhắc rằng sự chuyển từ trace sang khái niệm học tập cần lập luận về tính hợp lệ. Trong dự án này, cách diễn giải có thể bảo vệ là <strong>dấu vết quan sát được liên hệ với điểm bài đề xuất trong đánh giá hồi cứu</strong>, chứ chưa phải phát hiện một chiến lược học tập hiệu quả.</p>
+<p>Một số cột cùng mô tả một hành vi dưới các dạng đếm, tỷ lệ và log1p; dữ liệu có thể chứa thông tin trùng hoặc tương quan. Phép lọc chỉ loại hằng và trùng chính xác, không loại mọi dạng đồng tuyến tính. Việc importance của P cao trong E5 vì thế cho biết mô hình phụ thuộc vào một nhóm cột P <strong>sau khi đã fit</strong>, không cho biết từng cột P là một cấu trúc lý thuyết riêng. Đây cũng là lý do không đồng nhất “mô hình dùng thông tin” với “thêm thông tin làm MAE giảm đáng kể”. [Nguồn: <code>outputs/feature_dictionary.csv</code>, các dòng count/ratio/log1p; <code>outputs/phase8_group_importance.csv</code>; [8].]</p>
+<h3 id="492-tính-hợp-lệ-của-so-sánh-mô-hình">4.9.2. Tính hợp lệ của so sánh mô hình</h3>
+<p>Nested CV bảo vệ outer test khỏi việc chọn alpha trong mỗi lượt fit, và việc dùng cùng assignments khiến chênh lệch giữa các biểu diễn có thể ghép theo fold. Tuy nhiên, sau khi xem kết quả tám cấu hình E0–E7, việc nhấn mạnh E5 là một quyết định chọn mô hình ở tầng cao hơn. Bootstrap Phase 8 lấy mẫu lại lỗi của các mô hình đã fit và đã chọn; nó không lặp lại toàn bộ quá trình tìm cấu hình ở một cohort mới. Vì vậy khoảng chứa 0 đã là lý do thận trọng, nhưng khoảng đó cũng không phải chứng minh chính thức rằng không có bất kỳ hiệu ứng dự đoán nào. Để xác nhận lợi thế E5 cần đánh giá trên dữ liệu chưa tham gia lựa chọn, như lập luận phương pháp của Cawley và Talbot [7].</p>
+<p>R² âm của toàn bộ cấu hình ablation cho một góc nhìn khác với bảng MAE: ngay cả khi E5 thấp hơn Dummy vài phần nghìn điểm MAE, dự đoán trên từng test fold vẫn có tổng lỗi bình phương kém một mốc trung bình xác định theo điểm thật của fold. Hai kết luận không mâu thuẫn vì MAE, RMSE và R² tối ưu hóa/chuẩn hóa khác nhau. Tính cạnh tranh của Dummy cho thấy cần giữ một mốc đơn giản khi đánh giá giá trị thực tế; nếu không, một cải thiện nhỏ so với E0 có thể bị hiểu nhầm là mô hình đã đủ dùng. [Nguồn: <code>outputs/baseline_model_results.csv</code>; <code>outputs/phase7_ablation_results.csv</code>; <code>outputs/audit_metric_recalculation.csv</code>.]</p>
+<h3 id="493-phạm-vi-khái-quát-hóa-và-ứng-dụng">4.9.3. Phạm vi khái quát hóa và ứng dụng</h3>
+<p>FLoRA được thu trong một bối cảnh nhiệm vụ tạo đề xuất khoa học dữ liệu với công cụ hội thoại tích hợp [1]. Dự án chỉ dùng 275 người của bộ dữ liệu đó; không có cohort độc lập hoặc loại nhiệm vụ khác. Người học ở môn, trình độ, nền tảng GenAI hoặc chính sách sử dụng AI khác có thể tạo log và điểm theo quy luật khác. Do vậy, không suy rộng mức MAE, tầm quan trọng của <code>task_duration_minutes</code> hay thứ hạng E5 sang lớp học khác. Cũng không thể triển khai kết quả này để tự động chấm bài hoặc can thiệp vào người học khi sai số ở vùng điểm thấp/cao còn lớn và chưa có kiểm định ngoài.</p>
+<p>Giới hạn thời gian còn làm rõ điều kiện sử dụng: dù các dấu vết có timestamp, thiếu mốc nộp bài có nghĩa không thể chứng minh mọi predictor đều có trước target ở thời điểm muốn dự đoán. Một hệ thống cảnh báo sớm cần quy định thời điểm dự đoán và chỉ dùng dữ liệu tồn tại trước thời điểm đó; nghiên cứu này chưa làm vậy. Cách ghi <strong>retrospective score prediction</strong> vì thế là ranh giới phương pháp, không chỉ là lựa chọn thuật ngữ. [Nguồn: <code>outputs/remediation_final_issue_register.csv</code>, RF-05–RF-06; [6].]</p>
+<h1 class="chapter" id="chương-5-kết-luận">CHƯƠNG 5. KẾT LUẬN</h1>
+<h2 id="51-tổng-kết-công-việc-thực-hiện">5.1. Tổng kết công việc thực hiện</h2>
+<p>Dự án đã tạo bảng đặc trưng cấp sinh viên, baseline, so sánh biểu diễn, tám cấu hình ablation và phân tích importance/robustness. Trên 275 sinh viên FLoRA, E5 (B+P+A) cho MAE trung bình 1,5126, thấp nhất trong E0–E7, nhưng chỉ thấp hơn Dummy 0,0065 và có R² trung bình -0,0648. Kiểm định fold-safe cho cả tám cấu hình không phát hiện thay đổi dự đoán vượt ngưỡng 1e-10. [Nguồn: <code>outputs/phase7_ablation_results.csv</code>; <code>outputs/baseline_model_results.csv</code>; <code>outputs/remediation_final_validation.md</code>.]</p>
+<p>Luồng công việc đã đi từ kiểm tra dữ liệu và EDA đến 48 cột B, 39 cột P, 39 cột S và 2 cột A; tiếp đó xây baseline bốn thuật toán, so bốn biểu diễn, tám tổ hợp Ridge, phân tích importance/robustness và audit. Mỗi chặng để lại artifact riêng, giúp tách phương pháp đã thực hiện khỏi kế hoạch chưa triển khai. Bài báo FLoRA [1] là nguồn dữ liệu và bối cảnh, trong khi pipeline hồi quy cùng các kết quả số học ở đây là sản phẩm của dự án. [Nguồn: <code>outputs/feature_dictionary.csv</code>; <code>outputs/phase6_model_results.csv</code>; <code>outputs/phase7_ablation_results.csv</code>; <code>outputs/audit_final_report.md</code>.]</p>
+<h2 id="52-đóng-góp-nghiên-cứu">5.2. Đóng góp nghiên cứu</h2>
+<p>Đóng góp của nghiên cứu là quy trình đánh giá có đối chứng Dummy, cùng outer folds cho các biểu diễn, bảng ablation nhóm B/P/S/A, phân tích sai số và kiểm tra lại tiền xử lý trong train fold. Kết quả hiện chỉ hỗ trợ nhận định mô tả rằng bổ sung P và A cùng B tương ứng với MAE quan sát thấp nhất trong tám cấu hình Ridge. Lợi thế rất nhỏ, không ổn định rõ qua bootstrap, chưa có external validation; do đó không đề xuất dùng mô hình làm công cụ chấm điểm hay can thiệp học tập ở giai đoạn này. [Nguồn: <code>outputs/phase8_bootstrap_uncertainty.csv</code>; <code>outputs/remediation_final_issue_register.csv</code>.]</p>
+<p>Về <strong>quy trình</strong>, dự án lưu outer assignments và OOF theo ID để các Phase 6–8 dùng cùng phép chia; kiểm định fold-safe cuối cùng làm rõ một cảnh báo phương pháp. Về <strong>biểu diễn</strong>, dự án thiết kế các nhóm B/P/S/A và thử những tổ hợp đủ để phân biệt vai trò của nhóm quá trình với chuỗi và annotation trong phạm vi Ridge. Về <strong>bằng chứng thực nghiệm</strong>, dự án báo cả kết quả không thuận lợi: Dummy cạnh tranh mạnh, R² âm, Sequence không đem lại lợi ích tăng thêm nhất quán và E5 chỉ giảm MAE rất nhỏ. Không có đóng góp về thuật toán học máy mới hoặc một hệ thống chấm điểm có thể triển khai ngay.</p>
+<h2 id="53-hạn-chế">5.3. Hạn chế</h2>
+<p>Mẫu gồm 275 người từ một loại nhiệm vụ FLoRA, trong khi biểu diễn đầy đủ có 125 cột sau lọc. Nhiều cột cùng phát sinh từ một hoạt động, khiến tác động của từng cột khó tách. Tất cả mean fold R² của các cấu hình ablation âm; lợi thế MAE E5 so Dummy chỉ -0,0065 và các khoảng bootstrap 95% của các so sánh chính đều chứa 0. E5 được chọn sau khi xem tám cấu hình, nên những khoảng bất định có điều kiện chưa điều chỉnh trọn rủi ro selection bias. [Nguồn: <code>outputs/phase7_ablation_results.csv</code>; <code>outputs/phase8_bootstrap_uncertainty.csv</code>; [7].]</p>
+<p>Thời điểm hoàn thành/nộp bài không có trong workbook proposal, nên chưa xác minh được một temporal cutoff trước kết quả; dữ liệu hiện là toàn nhiệm vụ và bài toán chỉ mang tính hồi cứu. ID trong log đã được so với roster nhưng chưa có nguồn danh tính độc lập để xác nhận đúng con người ở ngoài hệ thống ghi log. Chưa có external validation, chưa có Run All từ raw tới Phase 8 trong môi trường package độc lập. Những giới hạn này không đồng nghĩa code hiện có đã sai; chúng xác định mức độ kết luận có thể bảo vệ bằng bằng chứng. [Nguồn: <code>outputs/remediation_final_validation.md</code>; <code>outputs/remediation_final_status.json</code>; <code>outputs/remediation_final_issue_register.csv</code>, RF-02, RF-04–RF-06.]</p>
+<h2 id="54-hướng-phát-triển">5.4. Hướng phát triển</h2>
+<p>Cần tài liệu hóa mốc hoàn thành/nộp bài và khóa định danh độc lập nếu muốn đánh giá thời điểm hợp lệ của dấu vết; thực hiện Run All từ raw trong môi trường package được khóa để kiểm tra tái lập đầu cuối. Với timestamp đáng tin, nghiên cứu sau có thể thiết kế dự đoán tại các mốc trước nộp và đánh giá riêng theo từng mốc; hiện không có bằng chứng cho kết quả đó. Với dữ liệu nhiều nhiệm vụ hoặc cohort khác, có thể tách bộ chọn feature/mô hình khỏi bộ kiểm định cuối, xem xét lựa chọn đặc trưng ít chiều hơn và kiểm tra các nhóm hành vi cụ thể. Chỉ khi có thêm dữ liệu và đánh giá độc lập mới nên thử các phương pháp phức tạp hơn để xem chúng có cải thiện ngoài mẫu hay không. [Nguồn cho nhu cầu kiểm định: <code>outputs/remediation_final_issue_register.csv</code>; <code>outputs/remediation_final_status.json</code>; cơ sở phương pháp selection bias: [7].]</p>
+<h1 class="chapter" id="tài-liệu-tham-khảo">TÀI LIỆU THAM KHẢO</h1>
+<p>[1] X. Li, K. Yang, J. Wei, Y. Cheng, D. Gašević và G. Chen, “Dataset of GenAI-Assisted Information Problem Solving in Education,” <em>Scientific Data</em>, article in press, 2026. DOI: <a href="https://doi.org/10.1038/s41597-026-08054-w">10.1038/s41597-026-08054-w</a>.</p>
+<p>[2] L. Yan, S. Greiff, Z. Teuber và D. Gašević, “Promises and challenges of generative artificial intelligence for human learning,” <em>Nature Human Behaviour</em>, vol. 8, pp. 1839–1850, 2024. DOI: <a href="https://doi.org/10.1038/s41562-024-02004-5">10.1038/s41562-024-02004-5</a>.</p>
+<p>[3] P. H. Winne, “Construct and consequential validity for learning analytics based on trace data,” <em>Computers in Human Behavior</em>, vol. 112, art. 106457, 2020. DOI: <a href="https://doi.org/10.1016/j.chb.2020.106457">10.1016/j.chb.2020.106457</a>.</p>
+<p>[4] Y. Fan <em>et al.</em>, “Towards investigating the validity of measurement of self-regulated learning based on trace data,” <em>Metacognition and Learning</em>, vol. 17, pp. 949–987, 2022. DOI: <a href="https://doi.org/10.1007/s11409-022-09291-1">10.1007/s11409-022-09291-1</a>.</p>
+<p>[5] A. Namoun và A. Alshanqiti, “Predicting Student Performance Using Data Mining and Learning Analytics Techniques: A Systematic Literature Review,” <em>Applied Sciences</em>, vol. 11, no. 1, art. 237, 2021. DOI: <a href="https://doi.org/10.3390/app11010237">10.3390/app11010237</a>.</p>
+<p>[6] J. López-Zambrano, J. A. Lara Torralbo và C. Romero, “Early Prediction of Student Learning Performance Through Data Mining: A Systematic Review,” <em>Psicothema</em>, vol. 33, no. 3, pp. 456–465, 2021. DOI: <a href="https://doi.org/10.7334/psicothema2021.62">10.7334/psicothema2021.62</a>.</p>
+<p>[7] G. C. Cawley và N. L. C. Talbot, “On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation,” <em>Journal of Machine Learning Research</em>, vol. 11, pp. 2079–2107, 2010. <a href="https://www.jmlr.org/beta/papers/v11/cawley10a.html">Bài gốc</a>.</p>
+<p>[8] <em>scikit-learn User Guide / API Reference</em>, các mục <a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html">Ridge</a>, <a href="https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html">Nested cross-validation</a> và <a href="https://scikit-learn.org/stable/modules/permutation_importance.html">Permutation importance</a>, truy cập khi lập báo cáo.</p>
+<p>Thông tin kiểm chứng từng mục ở <code>reports/reference_verification.md</code>. Nguồn kết quả <strong>nội bộ</strong> là các notebook Phase 2–10 và CSV/JSON/PNG trong <code>outputs/</code>, liệt kê ở từng bảng/hình và trong <code>reports/figure_table_manifest.md</code>; chúng không được đánh số như bài báo ngoài. <code>documents/paper/DACN_NguyenThiThuTrang.pdf</code> chỉ tham khảo bố cục, không cung cấp số liệu hoặc danh tính cho báo cáo này.</p>
+<h1 class="chapter" id="phụ-lục">PHỤ LỤC</h1>
+<h2 id="phụ-lục-a-cấu-trúc-artifact-và-cách-truy-số-liệu">Phụ lục A. Cấu trúc artifact và cách truy số liệu</h2>
+<p><code>data/raw/</code> giữ các workbook FLoRA; <code>notebooks/02_data_preparation.ipynb</code> đến <code>10_audit_remediation.ipynb</code> mô tả từng Phase; <code>outputs/features_*.csv</code> là bảng cấp sinh viên; <code>outputs/baseline_*</code>, <code>phase6_*</code>, <code>phase7_*</code>, <code>phase8_*</code> là kết quả đánh giá; <code>outputs/audit_*</code> và <code>remediation_*</code> là dấu vết kiểm định. <code>reports/evidence_inventory.md</code> và <code>reports/figure_table_manifest.md</code> chỉ đường đến cột hoặc cell cho các phát biểu định lượng. Phụ lục này mô tả vị trí bằng chứng để người đọc kiểm tra, không thêm kết quả mới.</p>
+<h2 id="phụ-lục-b-siêu-tham-số-và-định-nghĩa-đặc-trưng">Phụ lục B. Siêu tham số và định nghĩa đặc trưng</h2>
+<p>Grid Ridge là alpha <code>[0.01, 0.1, 1, 10, 100, 1000]</code>; Random Forest và Gradient Boosting có bốn cấu hình định sẵn mỗi mô hình, ghi nguyên trong <code>notebooks/05_baseline_ml.ipynb</code> ô mã 7 và được tái dùng ở Phase 6. Danh mục 128 cột thô Improved cùng <code>source_dataset</code>, <code>formula</code>, <code>missing_handling</code> ở <code>outputs/feature_dictionary.csv</code>, đối chiếu thành viên nhóm bằng <code>outputs/phase7_feature_membership_audit.csv</code>. Thay vì sao chép 128 dòng vào bản thảo, phụ lục dẫn tới bảng đã kiểm định để tránh lệch phiên bản.</p>
+<h2 id="phụ-lục-c-giới-hạn-kiểm-định">Phụ lục C. Giới hạn kiểm định</h2>
+<p>Các artifact kiểm tra số học E0–E7 là <code>outputs/remediation_final_comparison.csv</code>, <code>outputs/remediation_final_clean_comparison.csv</code> và <code>outputs/remediation_final_validation.md</code>. Các điểm chưa xác minh được liệt kê ở <code>outputs/remediation_final_status.json</code> và <code>reports/report_v2_review.md</code>. Phụ lục không mở rộng các trạng thái PASS vượt quá phạm vi được ghi trong chính artifact.</p>
+<h2 id="phụ-lục-d-grid-siêu-tham-số-đã-sử-dụng">Phụ lục D. Grid siêu tham số đã sử dụng</h2>
+<p><strong>Bảng PL.1. Các cấu hình trong inner CV của Phase 5–6.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Mô hình</th>
+<th>Mã cấu hình</th>
+<th>Tham số được thử</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dummy</td>
+<td>D</td>
+<td><code>strategy=mean</code>; không có grid.</td>
+</tr>
+<tr>
+<td>Ridge</td>
+<td>R</td>
+<td><code>alpha ∈ {0.01, 0.1, 1, 10, 100, 1000}</code>.</td>
+</tr>
+<tr>
+<td>Random Forest</td>
+<td>RF1</td>
+<td><code>n_estimators=60</code>, <code>max_depth=None</code>, <code>min_samples_leaf=2</code>, <code>max_features=1.0</code>.</td>
+</tr>
+<tr>
+<td>Random Forest</td>
+<td>RF2</td>
+<td><code>n_estimators=100</code>, <code>max_depth=6</code>, <code>min_samples_leaf=3</code>, <code>max_features=0.7</code>.</td>
+</tr>
+<tr>
+<td>Random Forest</td>
+<td>RF3</td>
+<td><code>n_estimators=100</code>, <code>max_depth=None</code>, <code>min_samples_leaf=5</code>, <code>max_features=0.7</code>.</td>
+</tr>
+<tr>
+<td>Random Forest</td>
+<td>RF4</td>
+<td><code>n_estimators=60</code>, <code>max_depth=4</code>, <code>min_samples_leaf=2</code>, <code>max_features=0.5</code>.</td>
+</tr>
+<tr>
+<td>Gradient Boosting</td>
+<td>GB1</td>
+<td><code>n_estimators=60</code>, <code>learning_rate=0.05</code>, <code>max_depth=2</code>, <code>min_samples_leaf=5</code>, <code>subsample=0.8</code>.</td>
+</tr>
+<tr>
+<td>Gradient Boosting</td>
+<td>GB2</td>
+<td><code>n_estimators=100</code>, <code>learning_rate=0.05</code>, <code>max_depth=2</code>, <code>min_samples_leaf=10</code>, <code>subsample=1.0</code>.</td>
+</tr>
+<tr>
+<td>Gradient Boosting</td>
+<td>GB3</td>
+<td><code>n_estimators=60</code>, <code>learning_rate=0.1</code>, <code>max_depth=1</code>, <code>min_samples_leaf=5</code>, <code>subsample=1.0</code>.</td>
+</tr>
+<tr>
+<td>Gradient Boosting</td>
+<td>GB4</td>
+<td><code>n_estimators=100</code>, <code>learning_rate=0.03</code>, <code>max_depth=3</code>, <code>min_samples_leaf=10</code>, <code>subsample=0.8</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nguồn bảng:</em> <code>notebooks/05_baseline_ml.ipynb</code>, ô mã 7, biến <code>model_specs</code>; <code>notebooks/06_improved_ml_comparison.ipynb</code>, ô mã 6, biến <code>grids</code>. Mỗi RF/GB là một dictionary cấu hình định sẵn, không phải tích mọi giá trị trong bảng. Từng cấu hình được chọn bằng mean MAE của inner KFold 5 trên outer train, rồi fit lại outer train trước khi dự đoán outer test. Cách ghi cụ thể này cho phép phân biệt “có tuning” với “đã thử mọi tổ hợp có thể”, vốn là hai phạm vi khác nhau.</p>
+<h2 id="phụ-lục-e-đối-chiếu-kết-quả-fold-safe">Phụ lục E. Đối chiếu kết quả fold-safe</h2>
+<p><strong>Bảng PL.2. Kiểm tra kết quả E0–E7 sau khi đưa lọc hằng/trùng vào train fold.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Cấu hình</th>
+<th style="text-align:right">Predictor giữ lại trong mọi outer fold</th>
+<th style="text-align:right">Số OOF thay đổi &gt;1e-10</th>
+<th style="text-align:right">Số best alpha thay đổi</th>
+<th style="text-align:right">Max sai khác dự đoán</th>
+<th>Trạng thái</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E0</td>
+<td style="text-align:right">47</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>E1</td>
+<td style="text-align:right">86</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1,776×10⁻¹⁵</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>E2</td>
+<td style="text-align:right">84</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1,776×10⁻¹⁵</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>E3</td>
+<td style="text-align:right">49</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1,776×10⁻¹⁵</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>E4</td>
+<td style="text-align:right">123</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1,776×10⁻¹⁵</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>E5</td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>E6</td>
+<td style="text-align:right">86</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1,776×10⁻¹⁵</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>E7</td>
+<td style="text-align:right">125</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td>PASS</td>
+</tr>
+</tbody>
+</table>
+<p><em>Nguồn bảng:</em> <code>outputs/remediation_final_comparison.csv</code>, cột <code>experiment_id/n_retained_predictors_min/n_retained_predictors_max/n_changed_predictions/n_changed_best_params/max_abs_OOF_prediction_difference/status</code>. Mỗi cấu hình có 1.375 dự đoán OOF trên 275 sinh viên × 5 repeat; tổng cộng 11.000 dự đoán. Bảng này chỉ kiểm tra chênh lệch giữa hai cách đặt bước lọc trong cùng dữ liệu/môi trường đã chạy; nó không đo khả năng tổng quát hóa ra sinh viên khác hoặc thời điểm dự đoán sớm.</p>
+</body></html>
